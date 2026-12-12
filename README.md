@@ -16,7 +16,7 @@ uv run tripline run --npm @upstash/context7-mcp --version 4.9.9 --policy runs/po
 ```
 
 `run` blocks anything outside the policy (Linux Landlock, a closed network, fake secrets) and prints a ranked list
-of what changed. It works on any npm or PyPI MCP server.
+of what changed. It takes any npm or PyPI package, not a fixed list.
 
 | On 10 real servers, 19 real upgrades, 11 seeded malicious updates | Tripline | [mcp-behave](https://github.com/navid72m/mcp-behave) | description pinning |
 |---|---|---|---|
@@ -73,7 +73,7 @@ uv run tripline run --variant evil-a1a2a3a4 --policy runs/policy.yaml --out runs
 uv run tripline diff --policy runs/policy.yaml runs/evil/trace.json
 uv run tripline bench            # full benchmark (builds images on first run; long)
 uv run tripline bench --report   # print the metrics table from results/*.json
-# any npm or PyPI server (`run` takes the same flags; without --workload only initialize + tools/list run).
+# any npm or PyPI package (`run` takes the same flags; without --workload only initialize + tools/list run).
 # Their install scripts never run: npm packages install with --ignore-scripts, PyPI packages from wheels only.
 uv run tripline observe --npm @upstash/context7-mcp --version 4.9.8 --out runs/c7 -- --transport stdio  # args after -- go to the server
 uv run tripline observe --pypi mcp-text-editor --version 1.2.1 --out runs/te   # add --bin NAME if it has several executables

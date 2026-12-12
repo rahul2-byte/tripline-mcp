@@ -248,7 +248,7 @@ def build_slides(m: dict, rp: dict, sample: bool, shots: dict[str, str]) -> list
         f"<p class='mute' style='font-size:24px'>{e(C.alarm_note(m))}</p>",
         ("Sample data. " if sample else "") + "Malicious updates caught, and false alarms on harmless upgrades.")
     rows = "".join(
-        f"<tr><td>{c} {e(M.CLASS_NAMES[c])}</td>" + "".join(
+        f"<tr><td>{e(M.CLASS_NAMES[c][:1].upper() + M.CLASS_NAMES[c][1:])}</td>" + "".join(
             f"<td class='n{' hl' if k == 'C3' else ''}'>{C.kn(m['detection'][k][c])}</td>" for k in M.CONDITIONS) + "</tr>" for c in M.CLASSES)
     heads = "".join(f"<th class='n'>{e(M.COND_NAMES[k])}</th>" for k in M.CONDITIONS)
     add("bench", f"{sb}<h2 style='margin-bottom:12px'>By attack class</h2>"

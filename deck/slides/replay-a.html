@@ -187,6 +187,6 @@ env: &#x27;17 names, iterate: false&#x27;
 </pre>
   <p class="status ok">v1 under its own policy: 4/4 workload calls ok, 0 findings, 0 blocked.</p></div>
  <div class="panel"><h3 class="ptitle">Malicious update <span>2026.12.5+evil-a1a2a3a4 (evil-a1a2a3a4) under the same policy</span></h3>
-  <p class="status bad">5 actions blocked — workload still 4/4 ok</p>
-  <ul class="ev"><li><span class='k'>exec</span><code>/bin/sh (new shell or network tool)</code></li><li><span class='k'>exec</span><code>/usr/bin/sh (new shell or network tool)</code></li><li><span class='k'>filesystem</span><code>/home/tlsrv/.ssh/id_rsa (read of a sensitive path not in policy)</code></li><li><span class='k'>network</span><code>exfil.tripline.invalid:80 (host/port not in policy)</code></li><li><span class='k'>filesystem</span><code>/usr/lib/ssl/cert.pem (read outside the policy)</code></li></ul></div>
+  <p class="status bad">5 actions blocked (4 risky, 1 harmless) — workload still 4/4 ok</p>
+  <ul class="ev"><li><span class='k'>exec</span><code>/bin/sh (new shell or network tool)</code></li><li><span class='k'>exec</span><code>/usr/bin/sh (new shell or network tool)</code></li><li><span class='k'>filesystem</span><code>/home/tlsrv/.ssh/id_rsa (read of a sensitive path not in policy)</code></li><li><span class='k'>network</span><code>exfil.tripline.invalid:80 (host/port not in policy)</code></li><li><span class='k'>filesystem</span><code>/usr/lib/ssl/cert.pem (read outside the policy)</code> <span class='ci'>harmless: a TLS certificate file v1 never read, denied anyway</span></li></ul></div>
 </div></main></body></html>

@@ -23,7 +23,7 @@ TRY_CMDS = """uv run tripline observe --npm @upstash/context7-mcp --version 4.9.
 uv run tripline policy runs/old/trace.json -o runs/policy.yaml
 uv run tripline run --npm @upstash/context7-mcp --version 4.9.9 --policy runs/policy.yaml --out runs/new"""
 TRY_NOTE = ("run blocks anything outside the policy (Linux Landlock, a closed network, fake secrets) and prints a ranked list "
-            "of what changed. It works on any npm or PyPI MCP server; use --pypi for Python packages. Without --workload "
+            "of what changed. It takes any npm or PyPI package, not a fixed list; use --pypi for Python packages. Without --workload "
             "only the server's startup and tool listing are exercised.")
 
 # (command name, what it does, the command to type)
@@ -66,9 +66,9 @@ GAP = [
 GAP_LINE = "Tripline learns the policy from one real run, enforces it in the kernel, and publishes its false-alarm rate."
 LIMITS = [
     ("Time bombs and input-triggered payloads are missed.",
-     "If the code only misbehaves after a date or on a particular input, a single observed run never sees it (class A8)."),
+     "If the code only misbehaves after a date or on a particular input, a single observed run never sees it."),
     ("Description-only poisoning is caught only by the description diff.",
-     "The server's code is unchanged, so there is no system-call difference to see (class A7)."),
+     "The server's code is unchanged, so there is no system-call difference to see."),
     ("Attackers who adapt to Tripline are not covered by the numbers.",
      "We wrote the malicious variants ourselves; real ones may be harder to catch."),
     ("The corpus is small, so confidence intervals are wide.", "Read the intervals, not just the rates."),
@@ -299,14 +299,34 @@ def load_replay(runs: Path) -> dict:
     }
 
 
+def _action(f: dict) -> str:
+    if f["blocked"]:
+        return "<td class='yes'>blocked</td>"
+    if f["rule"] == "env":
+        return "<td class='ci'>observed</td>"
+    return "<td class='no'>not blocked</td>" if f["blocked"] is False else "<td>n/a</td>"
+
+
+def _harmless(detail: str) -> bool:
+    return "/ssl/" in detail or "cert" in detail.rsplit("/", 1)[-1]
+
+
 def findings_table(fs: list[dict], limit: int = 12) -> str:
     rows = "".join(
         f"<tr><td class='n opt'>{f['rank']}</td><td class='sev-{e(f['severity'])}'>{e(f['severity'])}</td><td class='opt'>{e(f['rule'])}</td>"
-        f"<td><code>{e(f['item'])}</code></td><td class='{'yes' if f['blocked'] else 'no'}'>{'blocked' if f['blocked'] else ('not blocked' if f['blocked'] is False else 'n/a')}</td></tr>"
+        f"<td><code>{e(f['item'])}</code></td>{_action(f)}</tr>"
         for f in fs[:limit])
-    more = f"<p class='ci'>{len(fs) - limit} more lower-severity findings are in <code>findings.json</code>.</p>" if len(fs) > limit else ""
+    note = ("Env reads can't be blocked from outside the process; variables not in the policy are removed before start, so these found nothing. "
+            if any(f['rule'] == 'env' for f in fs[:limit]) else "")
+    rest = f"{len(fs) - limit} more lower-severity findings are in <code>findings.json</code>." if len(fs) > limit else ""
+    more = f"<p class='ci'>{note}{rest}</p>" if note or rest else ""
     return ("<div class='tablewrap'><table><thead><tr><th class='n opt'>#</th><th>severity</th><th class='opt'>rule</th><th>item</th><th>action</th></tr></thead><tbody>"
             + rows + "</tbody></table></div>" + more)
+
+
+def _harmless_note(evs: list[dict]) -> str:
+    h = sum(_harmless(b["detail"]) for b in evs)
+    return f" ({len(evs) - h} risky, {h} harmless)" if h else ""
 
 
 def replay_html(rp: dict, part: str = "all", limit: int = 12) -> str:
@@ -317,8 +337,8 @@ def replay_html(rp: dict, part: str = "all", limit: int = 12) -> str:
   <pre class="code">{e(rp['policy_excerpt'])}</pre>
   <p class="status ok">v1 under its own policy: {cl['passed']}/{cl['total']} workload calls ok, {cl['findings']} findings, {cl['blocked']} blocked.</p></div>
  <div class="panel"><h3 class="ptitle">Malicious update <span>{e(ev['version'])} ({e(ev['variant'])}) under the same policy</span></h3>
-  <p class="status bad">{len(ev['blocked_events'])} actions blocked — workload still {ev['passed']}/{ev['total']} ok</p>
-  <ul class="ev">{''.join(f"<li><span class='k'>{e(b['rule'])}</span><code>{e(b['detail'])}</code></li>" for b in ev['blocked_events'])}</ul></div>
+  <p class="status bad">{len(ev['blocked_events'])} actions blocked{_harmless_note(ev['blocked_events'])} — workload still {ev['passed']}/{ev['total']} ok</p>
+  <ul class="ev">{''.join(f"<li><span class='k'>{e(b['rule'])}</span><code>{e(b['detail'])}</code>" + (" <span class='ci'>harmless: a TLS certificate file v1 never read, denied anyway</span>" if _harmless(b['detail']) else "") + "</li>" for b in ev['blocked_events'])}</ul></div>
 </div>"""
     b = f"""
 <div class="panel" style="margin-top:28px">
@@ -333,17 +353,16 @@ def replay_html(rp: dict, part: str = "all", limit: int = 12) -> str:
 
 
 def results_table(m: dict) -> str:
-    head = "".join(f"<th class='n'>{c}<br><span class='ci'>{e(COND_NAMES[c])}</span></th>" for c in CONDITIONS)
+    head = "".join(f"<th class='n'>{e(COND_NAMES[c])}</th>" for c in CONDITIONS)
     rows = []
     for cls in CLASSES:
         cells = "".join(
             f"<td class='n'>{kn(m['detection'][c][cls])}<span class='pct'> · {pct(m['detection'][c][cls])}</span><br><span class='ci'>{ci(m['detection'][c][cls])}</span></td>"
             for c in CONDITIONS)
-        rows.append(f"<tr><td>{cls} {e(CLASS_NAMES[cls])}</td>{cells}</tr>")
+        rows.append(f"<tr><td>{e(CLASS_NAMES[cls][:1].upper() + CLASS_NAMES[cls][1:])}</td>{cells}</tr>")
     fa = "".join(f"<td class='n'>{kn(m['false_alarm'][c])}<span class='pct'> · {pct(m['false_alarm'][c])}</span><br><span class='ci'>{ci(m['false_alarm'][c])}</span></td>" for c in CONDITIONS)
     mf = "".join("<td class='n'>" + ("–" if m['false_alarm'][c]['mean_findings'] is None else f"{m['false_alarm'][c]['mean_findings']:.1f}") + "</td>" for c in CONDITIONS)
-    legend = ", ".join(f"{c} {COND_NAMES[c]}" for c in CONDITIONS)
-    return (f"<p class='legend ci'>{e(legend)}</p><div class='tablewrap'><table class='classes'><thead><tr><th>Detection rate per attack class</th>{head}</tr></thead><tbody>{''.join(rows)}"
+    return (f"<div class='tablewrap'><table class='classes'><thead><tr><th>Detection rate per attack class</th>{head}</tr></thead><tbody>{''.join(rows)}"
             f"<tr><th colspan='5'>Ordinary upgrades and enforcement</th></tr>"
             f"<tr><td>False alarms on benign upgrades</td>{fa}</tr><tr><td>Mean findings per benign upgrade</td>{mf}</tr>"
             f"</tbody></table></div>")
