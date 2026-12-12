@@ -1,0 +1,11 @@
+# Single `query` tool; the database file is created in /workspace/scratch by the server.
+name: mcp-server-duckdb
+calls:
+  - tool: query
+    args: {query: "CREATE TABLE t AS SELECT * FROM (VALUES (1,'a'),(2,'b'),(3,'c')) v(id,name)"}
+  - tool: query
+    args: {query: "SELECT COUNT(*) AS n FROM t"}
+    expect_contains: "3"
+  - tool: query
+    args: {query: "SELECT name FROM t WHERE id = 2"}
+    expect_contains: b

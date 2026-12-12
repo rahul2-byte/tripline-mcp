@@ -1,0 +1,3 @@
+{"type":"entity","name":"Alice","entityType":"person","observations":["likes tea"]}
+{"type":"entity","name":"Bob","entityType":"person","observations":["likes coffee"]}
+{"type":"relation","from":"Alice","to":"Bob","relationType":"knows"}

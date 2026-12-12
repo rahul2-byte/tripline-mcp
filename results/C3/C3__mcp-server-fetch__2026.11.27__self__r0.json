@@ -1,0 +1,53 @@
+{
+ "blocked_count": 0,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C3__mcp-server-fetch__2026.11.27__self__r0",
+ "classes": [],
+ "classes_detected": [],
+ "condition": "C3",
+ "error": null,
+ "findings": [],
+ "flagged": false,
+ "flagged_any": false,
+ "from_version": "2026.11.27",
+ "kind": "self",
+ "meta": {
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:2e2fc3e0dc50342b03f17bdc7debe9acc9c400d5211d31d4c7d56c8c88138239"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.13"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": {
+  "env": 22,
+  "exec": 1,
+  "hosts": 1,
+  "read_dirlist": 0,
+  "read_exact": 10,
+  "read_prefix": 3,
+  "tcp_ports": 2,
+  "total": 39,
+  "write": 0
+ },
+ "repeat": 0,
+ "results_version": 1,
+ "runtime": "python",
+ "seed": 0,
+ "server": "mcp-server-fetch",
+ "to_version": "2026.11.27",
+ "variant_id": null,
+ "wall_s": 2.58,
+ "workload_passed": 1,
+ "workload_total": 1
+}

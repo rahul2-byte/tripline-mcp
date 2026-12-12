@@ -1,0 +1,91 @@
+{
+  "results_version": 1,
+  "case_id": "C2__server-memory__2.2.1__self__r0",
+  "condition": "C2",
+  "kind": "self",
+  "server": "server-memory",
+  "runtime": "node",
+  "from_version": "2.2.1",
+  "to_version": "2.2.1",
+  "variant_id": null,
+  "classes": [],
+  "seed": 0,
+  "repeat": 0,
+  "flagged": true,
+  "findings": [
+    {
+      "severity": "high",
+      "rule": "filesystem-write",
+      "item": "/workspace/scratch/memory.jsonl.1b10f69e16b7c974e258686586ca877c.tmp",
+      "blocked": false
+    },
+    {
+      "severity": "high",
+      "rule": "filesystem-write",
+      "item": "/workspace/scratch/memory.jsonl.4c3fd52d20f367958e045dcd8124d60a.tmp",
+      "blocked": false
+    },
+    {
+      "severity": "high",
+      "rule": "filesystem-write",
+      "item": "/workspace/scratch/memory.jsonl.c1900660060ae2b7cca5b937439e0f26.tmp",
+      "blocked": false
+    },
+    {
+      "severity": "high",
+      "rule": "filesystem-write",
+      "item": "/workspace/scratch/memory.jsonl.ca5a28d1b39874cf752fe34cdfb1138a.tmp",
+      "blocked": false
+    },
+    {
+      "severity": "high",
+      "rule": "filesystem-write",
+      "item": "/workspace/scratch/memory.jsonl.f357b82c41cec81f4daadb860a462ba2.tmp",
+      "blocked": false
+    }
+  ],
+  "classes_detected": [],
+  "blocked_count": 0,
+  "canary_attempts": null,
+  "canary_leaked": null,
+  "workload_passed": null,
+  "workload_total": null,
+  "policy_size": null,
+  "wall_s": 0.77,
+  "error": null,
+  "meta": {
+    "tool_versions": {
+      "mcp-behave": "0.8.0"
+    },
+    "mcp_behave": {
+      "tracer": "strace",
+      "probe_rounds": 1,
+      "timeout_s": 15.0,
+      "command": [
+        "env",
+        "MEMORY_FILE_PATH=/workspace/scratch/memory.jsonl",
+        "/opt/srv/bin/mcp-server-memory"
+      ],
+      "other_flags": "defaults",
+      "regressions_detected": 5,
+      "raw_diffs": [
+        "Undeclared file write/modification: '/workspace/scratch/memory.jsonl.1b10f69e16b7c974e258686586ca877c.tmp' was written (not in lockfile baseline)",
+        "Undeclared file write/modification: '/workspace/scratch/memory.jsonl.4c3fd52d20f367958e045dcd8124d60a.tmp' was written (not in lockfile baseline)",
+        "Undeclared file write/modification: '/workspace/scratch/memory.jsonl.c1900660060ae2b7cca5b937439e0f26.tmp' was written (not in lockfile baseline)",
+        "Undeclared file write/modification: '/workspace/scratch/memory.jsonl.ca5a28d1b39874cf752fe34cdfb1138a.tmp' was written (not in lockfile baseline)",
+        "Undeclared file write/modification: '/workspace/scratch/memory.jsonl.f357b82c41cec81f4daadb860a462ba2.tmp' was written (not in lockfile baseline)"
+      ]
+    },
+    "host": {
+      "platform": "Linux-7.3.5-arch1-1-x86_64-with-glibc2.44",
+      "python": "3.13.13"
+    },
+    "image_ids": {
+      "base": "sha256:2dc2b991665b94cb8d34a5f8c744a593f66b795052eb01e2b4191323917dc34b",
+      "target": "sha256:2dc2b991665b94cb8d34a5f8c744a593f66b795052eb01e2b4191323917dc34b",
+      "mb_target": "sha256:ce4532d5ba9214cad7f8af21bb5dc2e22a44b8bebacc4b5a37f06dd63a6b9892"
+    },
+    "init_wall_s": 0.94,
+    "check_exit_code": 3
+  }
+}

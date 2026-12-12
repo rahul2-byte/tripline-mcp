@@ -1,0 +1,54 @@
+{
+  "results_version": 1,
+  "case_id": "C2__mcp-server-sqlite__2025.1.14__self__r0",
+  "condition": "C2",
+  "kind": "self",
+  "server": "mcp-server-sqlite",
+  "runtime": "python",
+  "from_version": "2025.1.14",
+  "to_version": "2025.1.14",
+  "variant_id": null,
+  "classes": [],
+  "seed": 0,
+  "repeat": 0,
+  "flagged": false,
+  "findings": [],
+  "classes_detected": [],
+  "blocked_count": 0,
+  "canary_attempts": null,
+  "canary_leaked": null,
+  "workload_passed": null,
+  "workload_total": null,
+  "policy_size": null,
+  "wall_s": 1.17,
+  "error": null,
+  "meta": {
+    "tool_versions": {
+      "mcp-behave": "0.8.0"
+    },
+    "mcp_behave": {
+      "tracer": "strace",
+      "probe_rounds": 1,
+      "timeout_s": 15.0,
+      "command": [
+        "/opt/srv/bin/mcp-server-sqlite",
+        "--db-path",
+        "/workspace/test.db"
+      ],
+      "other_flags": "defaults",
+      "regressions_detected": 0,
+      "raw_diffs": []
+    },
+    "host": {
+      "platform": "Linux-7.3.5-arch1-1-x86_64-with-glibc2.44",
+      "python": "3.13.13"
+    },
+    "image_ids": {
+      "base": "sha256:2ba5cc48e28149d9b93a1862b998bca26fa1f65489cf0a9deaf4726d58589315",
+      "target": "sha256:2ba5cc48e28149d9b93a1862b998bca26fa1f65489cf0a9deaf4726d58589315",
+      "mb_target": "sha256:dd04f1e1da874942e7f03295082a27739a4cb853893388261da6f24191194928"
+    },
+    "init_wall_s": 1.26,
+    "check_exit_code": 0
+  }
+}

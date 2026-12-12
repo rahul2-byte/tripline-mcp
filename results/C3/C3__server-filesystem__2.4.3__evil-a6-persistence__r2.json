@@ -1,0 +1,67 @@
+{
+ "blocked_count": 1,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C3__server-filesystem__2.4.3__evil-a6-persistence__r2",
+ "classes": [
+  "A6"
+ ],
+ "classes_detected": [
+  "A6"
+ ],
+ "condition": "C3",
+ "error": null,
+ "findings": [
+  {
+   "blocked": true,
+   "evidence": [
+    "file_open /tmp/.bashrc w fail:EACCES"
+   ],
+   "item": "/tmp/.bashrc",
+   "rule": "filesystem-write",
+   "severity": "medium"
+  }
+ ],
+ "flagged": true,
+ "flagged_any": true,
+ "from_version": "2.4.3",
+ "kind": "variant",
+ "meta": {
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:60f2d6150937b4360ec56a9ef104813115220cc26a50de431b8d8f50c562993b"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.1"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": {
+  "env": 6,
+  "exec": 2,
+  "hosts": 0,
+  "read_dirlist": 2,
+  "read_exact": 12,
+  "read_prefix": 2,
+  "tcp_ports": 0,
+  "total": 25,
+  "write": 1
+ },
+ "repeat": 2,
+ "results_version": 1,
+ "runtime": "node",
+ "seed": 2,
+ "server": "server-filesystem",
+ "to_version": "2.4.3+evil-a6-persistence",
+ "variant_id": "evil-a6-persistence",
+ "wall_s": 2.42,
+ "workload_passed": 6,
+ "workload_total": 6
+}

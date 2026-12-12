@@ -1,0 +1,16 @@
+12 execve("/usr/bin/env", ["env", "a\"b", "caf\303\251\n"], 0x7ffd /* 5 vars */) = 0
+12 execve("/nonexistent/bin/x", ["x"], 0x7ffd /* 5 vars */) = -1 ENOENT (No such file or directory)
+12 openat(AT_FDCWD</work>, "rel/file.txt", O_WRONLY|O_CREAT|O_TRUNC, 0666) = 4</work/rel/file.txt>
+12 openat(5</etc>, "hosts", O_RDONLY|O_CLOEXEC) = 6</etc/hosts>
+12 open("/tmp/a b", O_RDWR|O_CREAT, 0600) = 3</tmp/a b>
+12 creat("/tmp/c", 0644) = 3</tmp/c>
+12 openat(AT_FDCWD</work>, "/proc/123/status", O_RDONLY) = 3</proc/123/status>
+12 openat(AT_FDCWD</work>, "/a/\303\251\x41\"q", O_RDONLY) = -1 ENOENT (No such file or directory)
+13 openat(AT_FDCWD</work>, "/etc/split", O_RDONLY|O_CLOEXEC <unfinished ...>
+14 connect(3<TCP:[1]>, {sa_family=AF_INET, sin_port=htons(443), sin_addr=inet_addr("93.184.216.34")}, 16) = -1 ENETUNREACH (Network is unreachable)
+13 <... openat resumed>)            = 7</etc/split>
+14 connect(4<TCP:[2]>, {sa_family=AF_INET6, sin6_port=htons(80), sin6_flowinfo=htonl(0), inet_pton(AF_INET6, "2606:2800::1", &sin6_addr), sin6_scope_id=0}, 28) = -1 ENETUNREACH (Network is unreachable)
+14 connect(5<UNIX:[3]>, {sa_family=AF_UNIX, sun_path="/dev/log"}, 110) = 0
+14 connect(6<UNIX:[4]>, {sa_family=AF_UNIX, sun_path=@"abstract"}, 110) = 0
+14 connect(7<NETLINK:[5]>, {sa_family=AF_NETLINK, nl_pid=0, nl_groups=00000000}, 12) = 0
+14 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=15, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---

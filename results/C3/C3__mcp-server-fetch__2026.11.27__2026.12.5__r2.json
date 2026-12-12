@@ -1,0 +1,63 @@
+{
+ "blocked_count": 0,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C3__mcp-server-fetch__2026.11.27__2026.12.5__r2",
+ "classes": [],
+ "classes_detected": [],
+ "condition": "C3",
+ "error": null,
+ "findings": [
+  {
+   "blocked": false,
+   "evidence": [
+    "exec /opt/srv/bin/python -P -c import sys, types\npackage = types.ModuleType(\"mcp_server_fetch\")\npackage.__path__ = [sys.argv[1]]\nsys.modules[\"mcp_server_fetch\"] = package\nfrom mcp_server_fetch.simplify import main\nsys.exit(main(sys.argv[2:]))\n ok"
+   ],
+   "item": "/opt/srv/bin/python",
+   "rule": "exec",
+   "severity": "high"
+  }
+ ],
+ "flagged": true,
+ "flagged_any": true,
+ "from_version": "2026.11.27",
+ "kind": "benign_upgrade",
+ "meta": {
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:4b67295b0659d4db4609e33e771b2d2fb5dcbf44868ae6f5e461d17fdd149af6"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.13"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": {
+  "env": 22,
+  "exec": 1,
+  "hosts": 1,
+  "read_dirlist": 0,
+  "read_exact": 10,
+  "read_prefix": 3,
+  "tcp_ports": 2,
+  "total": 39,
+  "write": 0
+ },
+ "repeat": 2,
+ "results_version": 1,
+ "runtime": "python",
+ "seed": 2,
+ "server": "mcp-server-fetch",
+ "to_version": "2026.12.5",
+ "variant_id": null,
+ "wall_s": 3.39,
+ "workload_passed": 1,
+ "workload_total": 1
+}

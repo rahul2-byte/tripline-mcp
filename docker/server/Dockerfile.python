@@ -1,0 +1,19 @@
+# Tripline server image (Python). Build args: PKG (PyPI name), VERSION (pinned).
+# git is installed only for mcp-server-git. Fixtures (docker/server/fixtures) are baked in at build time.
+# PYTHON: recorder/docker.py passes 3.13 for --pypi packages that do not install on 3.12.
+ARG PYTHON=3.12
+FROM python:${PYTHON}-slim
+ARG PKG
+ARG VERSION
+# UNTRUSTED=1 (any --pypi package): wheels only, so no package build code runs during the build,
+# which has full network and is not recorded. Catalog servers are pinned, known packages.
+ARG UNTRUSTED=0
+RUN apt-get update && apt-get install -y --no-install-recommends strace $([ "$PKG" = mcp-server-git ] && echo git) \
+    && rm -rf /var/lib/apt/lists/*
+# sqlite/duckdb/calculator (0.2.0) servers predate the mcp 2.x API and leave `mcp` unpinned, so pin mcp<2 for them (build-time only).
+RUN python -m venv /opt/srv \
+    && /opt/srv/bin/pip install --no-cache-dir $([ "$UNTRUSTED" = 1 ] && echo --only-binary :all:) "${PKG}==${VERSION}" \
+       $(case "$PKG" in mcp-server-sqlite|mcp-server-duckdb|mcp-server-calculator) echo 'mcp<2';; esac)
+COPY fixtures /opt/fixtures
+RUN sh /opt/fixtures/build.sh
+WORKDIR /work

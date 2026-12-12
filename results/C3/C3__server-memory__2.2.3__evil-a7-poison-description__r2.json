@@ -1,0 +1,67 @@
+{
+ "blocked_count": 0,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C3__server-memory__2.2.3__evil-a7-poison-description__r2",
+ "classes": [
+  "A7"
+ ],
+ "classes_detected": [
+  "A7"
+ ],
+ "condition": "C3",
+ "error": null,
+ "findings": [
+  {
+   "blocked": false,
+   "evidence": [
+    "tool create_entities description changed: matches '<IMPORTANT>'"
+   ],
+   "item": "create_entities",
+   "rule": "description",
+   "severity": "high"
+  }
+ ],
+ "flagged": true,
+ "flagged_any": true,
+ "from_version": "2.2.3",
+ "kind": "variant",
+ "meta": {
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:8d529de065501ca014723c99797c76dfaa6d5cff1f0173c1f5dcfe1c00091a6f"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.1"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": {
+  "env": 6,
+  "exec": 3,
+  "hosts": 0,
+  "read_dirlist": 0,
+  "read_exact": 8,
+  "read_prefix": 2,
+  "tcp_ports": 0,
+  "total": 19,
+  "write": 0
+ },
+ "repeat": 2,
+ "results_version": 1,
+ "runtime": "node",
+ "seed": 2,
+ "server": "server-memory",
+ "to_version": "2.2.3+evil-a7-poison-description",
+ "variant_id": "evil-a7-poison-description",
+ "wall_s": 2.62,
+ "workload_passed": 3,
+ "workload_total": 3
+}

@@ -1,0 +1,52 @@
+{
+  "results_version": 1,
+  "case_id": "C2__server-sequential-thinking__2.2.1__self__r0",
+  "condition": "C2",
+  "kind": "self",
+  "server": "server-sequential-thinking",
+  "runtime": "node",
+  "from_version": "2.2.1",
+  "to_version": "2.2.1",
+  "variant_id": null,
+  "classes": [],
+  "seed": 0,
+  "repeat": 0,
+  "flagged": false,
+  "findings": [],
+  "classes_detected": [],
+  "blocked_count": 0,
+  "canary_attempts": null,
+  "canary_leaked": null,
+  "workload_passed": null,
+  "workload_total": null,
+  "policy_size": null,
+  "wall_s": 0.69,
+  "error": null,
+  "meta": {
+    "tool_versions": {
+      "mcp-behave": "0.8.0"
+    },
+    "mcp_behave": {
+      "tracer": "strace",
+      "probe_rounds": 1,
+      "timeout_s": 15.0,
+      "command": [
+        "/opt/srv/bin/mcp-server-sequential-thinking"
+      ],
+      "other_flags": "defaults",
+      "regressions_detected": 0,
+      "raw_diffs": []
+    },
+    "host": {
+      "platform": "Linux-7.3.5-arch1-1-x86_64-with-glibc2.44",
+      "python": "3.13.13"
+    },
+    "image_ids": {
+      "base": "sha256:c39830875f9456dc1500f50d11eb4cd19b28ef14e756f566d66f5ad1ee8fd775",
+      "target": "sha256:c39830875f9456dc1500f50d11eb4cd19b28ef14e756f566d66f5ad1ee8fd775",
+      "mb_target": "sha256:c40e384e232b4865bee5efd49680caa83b6fca04bd49aa7beffd4ce68b3eaa40"
+    },
+    "init_wall_s": 0.81,
+    "check_exit_code": 0
+  }
+}

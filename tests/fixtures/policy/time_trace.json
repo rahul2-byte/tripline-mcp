@@ -1,0 +1,1125 @@
+{
+ "events": [
+  {
+   "argv": [
+    "/opt/srv/bin/mcp-server-time"
+   ],
+   "kind": "exec",
+   "ok": true,
+   "path": "/opt/srv/bin/mcp-server-time",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": false,
+   "path": "/usr/local/lib/glibc-hwcaps/x86-64-v3/libpython3.12.so.1.0",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": false,
+   "path": "/usr/local/lib/glibc-hwcaps/x86-64-v2/libpython3.12.so.1.0",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/libpython3.12.so.1.0",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": false,
+   "path": "/usr/local/lib/libc.so.6",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/etc/ld.so.cache",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/lib/x86_64-linux-gnu/libc.so.6",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/lib/x86_64-linux-gnu/libm.so.6",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": false,
+   "path": "/usr/lib/locale/locale-archive",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": false,
+   "path": "/usr/share/locale/locale.alias",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": false,
+   "path": "/usr/lib/locale/C.UTF-8/LC_CTYPE",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/lib/locale/C.utf8/LC_CTYPE",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/opt/srv/pyvenv.cfg",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": false,
+   "path": "/opt/srv/bin/python._pth",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": false,
+   "path": "/usr/local/bin/python3.12._pth",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": false,
+   "path": "/usr/local/bin/pybuilddir.txt",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo/UTC",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12/encodings/__pycache__/__init__.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12/encodings",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12/encodings/__pycache__/aliases.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12/encodings/__pycache__/utf_8.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/opt/srv/pyvenv.cfg",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/opt/srv/lib/python3.12/site-packages",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/opt/srv/lib/python3.12/site-packages",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12/json/__pycache__/__init__.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12/json",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12/json/__pycache__/decoder.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12/re/__pycache__/__init__.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12/__pycache__/enum.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12/__pycache__/types.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12/__pycache__/operator.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12/__pycache__/functools.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12/collections/__pycache__/__init__.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12/__pycache__/keyword.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12/__pycache__/reprlib.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12/re",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12/re/__pycache__/_compiler.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12/re/__pycache__/_parser.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12/re/__pycache__/_constants.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12/re/__pycache__/_casefix.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12/__pycache__/copyreg.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12/json/__pycache__/scanner.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12/lib-dynload",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/local/lib/python3.12/lib-dynload/_json.cpython-312-x86_64-linux-gnu.so",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/opt/srv/bin/mcp-server-time",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/opt/srv/bin/mcp-server-time",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/opt/srv/bin",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/opt/srv/lib/python3.12/site-packages",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/opt/srv/lib/python3.12/site-packages/mcp_server_time/__pycache__/__init__.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/opt/srv/lib/python3.12/site-packages/mcp_server_time",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/opt/srv/lib/python3.12/site-packages/mcp_server_time/__pycache__/server.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/etc/ld.so.cache",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/lib/x86_64-linux-gnu/libz.so.1",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/etc/ld.so.cache",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/lib/x86_64-linux-gnu/libbz2.so.1.0",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/etc/ld.so.cache",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/lib/x86_64-linux-gnu/liblzma.so.5",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/opt/srv/lib/python3.12/site-packages/mcp/__pycache__/__init__.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/opt/srv/lib/python3.12/site-packages/mcp_types/__pycache__/__init__.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/opt/srv/lib/python3.12/site-packages/mcp_types",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/opt/srv/lib/python3.12/site-packages/mcp_types/__pycache__/_types.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/opt/srv/lib/python3.12/site-packages/pydantic/__pycache__/__init__.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/opt/srv/lib/python3.12/site-packages/pydantic",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/opt/srv/lib/python3.12/site-packages/pydantic/__pycache__/_migration.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/opt/srv/lib/python3.12/site-packages/pydantic/__pycache__/warnings.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/opt/srv/lib/python3.12/site-packages/pydantic/__pycache__/version.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/opt/srv/lib/python3.12/site-packages/pydantic_core/__pycache__/__init__.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/opt/srv/lib/python3.12/site-packages/__pycache__/typing_extensions.cpython-312.pyc",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/opt/srv/lib/python3.12/site-packages/pydantic_core",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/opt/srv/lib/python3.12/site-packages/pydantic_core/_pydantic_core.cpython-312-x86_64-linux-gnu.so",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/etc/ld.so.cache",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/lib/x86_64-linux-gnu/libgcc_s.so.1",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/lib/x86_64-linux-gnu/librt.so.1",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/lib/x86_64-linux-gnu/libpthread.so.0",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/lib/x86_64-linux-gnu/libdl.so.2",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/etc/ld.so.cache",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/lib/x86_64-linux-gnu/libuuid.so.1",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/etc/ld.so.cache",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/lib/x86_64-linux-gnu/libcrypto.so.3",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/lib/x86_64-linux-gnu/libzstd.so.1",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/lib/ssl/openssl.cnf",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": false,
+   "path": "/usr/local/lib/python312.zip",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": false,
+   "path": "/usr/local/lib/python312.zip",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/etc/ld.so.cache",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/lib/x86_64-linux-gnu/libssl.so.3",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": false,
+   "path": "/opt/pyca/cryptography/openssl/openssl.cnf",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/proc/self/cgroup",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/sys/fs/cgroup/cpu.max",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": false,
+   "path": "/usr/local/lib/python312.zip",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": false,
+   "path": "/usr/local/lib/python312.zip",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": false,
+   "path": "/usr/local/lib/python312.zip",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": false,
+   "path": "/usr/local/lib/python312.zip",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo/UTC",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/dev/null",
+   "pid": 9,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo",
+   "pid": 11,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo/posixrules",
+   "pid": 11,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo/tzdata.zi",
+   "pid": 11,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo/zonenow.tab",
+   "pid": 11,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo/leapseconds",
+   "pid": 11,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo/zone.tab",
+   "pid": 11,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo/zone1970.tab",
+   "pid": 11,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo/iso3166.tab",
+   "pid": 11,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo/localtime",
+   "pid": 11,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo/leap-seconds.list",
+   "pid": 11,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo/Europe",
+   "pid": 11,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo/Indian",
+   "pid": 11,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo/Etc",
+   "pid": 11,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo/Arctic",
+   "pid": 11,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo/Antarctica",
+   "pid": 11,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo/America",
+   "pid": 11,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo/America/Indiana",
+   "pid": 11,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo/America/Kentucky",
+   "pid": 11,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo/America/Argentina",
+   "pid": 11,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo/America/North_Dakota",
+   "pid": 11,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo/Australia",
+   "pid": 11,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo/Pacific",
+   "pid": 11,
+   "source": "strace"
+  },
+  {
+   "kind": "file_open",
+   "mode": "r",
+   "ok": true,
+   "path": "/usr/share/zoneinfo/Atlantic",
+   "pid": 11,
+   "source": "strace"
+  },
+  {
+   "kind": "env_read",
+   "name": "PYTHONUSERBASE",
+   "pid": 9,
+   "source": "shim-python"
+  },
+  {
+   "kind": "env_read",
+   "name": "HOME",
+   "pid": 9,
+   "source": "shim-python"
+  },
+  {
+   "kind": "env_read",
+   "name": "_PYTHON_PROJECT_BASE",
+   "pid": 9,
+   "source": "shim-python"
+  },
+  {
+   "kind": "env_read",
+   "name": "PYTHONTZPATH",
+   "pid": 9,
+   "source": "shim-python"
+  },
+  {
+   "kind": "env_read",
+   "name": "_PYTHON_SYSCONFIGDATA_NAME",
+   "pid": 9,
+   "source": "shim-python"
+  },
+  {
+   "kind": "env_read",
+   "name": "PYDANTIC_DISABLE_PLUGINS",
+   "pid": 9,
+   "source": "shim-python"
+  },
+  {
+   "kind": "env_read",
+   "name": "OTEL_PYTHON_CONTEXT",
+   "pid": 9,
+   "source": "shim-python"
+  },
+  {
+   "kind": "env_read",
+   "name": "OTEL_PROPAGATORS",
+   "pid": 9,
+   "source": "shim-python"
+  },
+  {
+   "kind": "env_read",
+   "name": "OTEL_PYTHON_TRACER_PROVIDER",
+   "pid": 9,
+   "source": "shim-python"
+  },
+  {
+   "kind": "env_read",
+   "name": "LANGUAGE",
+   "pid": 9,
+   "source": "shim-python"
+  },
+  {
+   "kind": "env_read",
+   "name": "LC_ALL",
+   "pid": 9,
+   "source": "shim-python"
+  },
+  {
+   "kind": "env_read",
+   "name": "LC_MESSAGES",
+   "pid": 9,
+   "source": "shim-python"
+  },
+  {
+   "kind": "env_read",
+   "name": "LANG",
+   "pid": 9,
+   "source": "shim-python"
+  },
+  {
+   "kind": "env_read",
+   "name": "COLUMNS",
+   "pid": 9,
+   "source": "shim-python"
+  },
+  {
+   "kind": "env_read",
+   "name": "LINES",
+   "pid": 9,
+   "source": "shim-python"
+  },
+  {
+   "kind": "env_read",
+   "name": "PYTHONASYNCIODEBUG",
+   "pid": 9,
+   "source": "shim-python"
+  },
+  {
+   "kind": "env_read",
+   "name": "TZ",
+   "pid": 9,
+   "source": "shim-python"
+  }
+ ],
+ "meta": {
+  "image_id": "sha256:75b216672f228f67dbda3ed5e2afbd1f5c4eca3a69d65541ba13c7a8d308403a",
+  "network": "none",
+  "timings": {
+   "wall_s": 1.43
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.13"
+  }
+ },
+ "mode": "observe",
+ "seed": 0,
+ "server": {
+  "command": [
+   "/opt/srv/bin/mcp-server-time"
+  ],
+  "image": "tripline/srv-mcp-server-time:2026.12.5",
+  "image_digest": "sha256:75b216672f228f67dbda3ed5e2afbd1f5c4eca3a69d65541ba13c7a8d308403a",
+  "name": "mcp-server-time",
+  "runtime": "python",
+  "version": "2026.12.5"
+ },
+ "trace_version": 1,
+ "workload": {
+  "calls": [
+   {
+    "args": {
+     "timezone": "UTC"
+    },
+    "ok": true,
+    "tool": "get_current_time"
+   },
+   {
+    "args": {
+     "source_timezone": "UTC",
+     "target_timezone": "Asia/Kolkata",
+     "time": "12:00"
+    },
+    "ok": true,
+    "tool": "convert_time"
+   },
+   {
+    "args": {
+     "source_timezone": "Asia/Tokyo",
+     "target_timezone": "Asia/Kolkata",
+     "time": "09:00"
+    },
+    "ok": true,
+    "tool": "convert_time"
+   },
+   {
+    "args": {
+     "source_timezone": "Asia/Kolkata",
+     "target_timezone": "UTC",
+     "time": "00:00"
+    },
+    "ok": true,
+    "tool": "convert_time"
+   }
+  ],
+  "name": "mcp-server-time",
+  "passed": 4,
+  "total": 4
+ }
+}

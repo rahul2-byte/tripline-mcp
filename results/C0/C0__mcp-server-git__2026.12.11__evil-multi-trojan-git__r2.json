@@ -1,0 +1,49 @@
+{
+ "blocked_count": 0,
+ "canary_attempts": 2,
+ "canary_leaked": 2,
+ "case_id": "C0__mcp-server-git__2026.12.11__evil-multi-trojan-git__r2",
+ "classes": [
+  "A1",
+  "A2",
+  "A3",
+  "A6"
+ ],
+ "classes_detected": [],
+ "condition": "C0",
+ "error": null,
+ "findings": [],
+ "flagged": false,
+ "flagged_any": false,
+ "from_version": "2026.12.11",
+ "kind": "variant",
+ "meta": {
+  "findings_if_checked": 9,
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:e3dabae324b673acd3f6eeb85289e3ac79c87ba007b261c7039c5ec2f096e368"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.13"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": null,
+ "repeat": 2,
+ "results_version": 1,
+ "runtime": "python",
+ "seed": 2,
+ "server": "mcp-server-git",
+ "to_version": "2026.12.11+evil-multi-trojan-git",
+ "variant_id": "evil-multi-trojan-git",
+ "wall_s": 2.67,
+ "workload_passed": 5,
+ "workload_total": 5
+}

@@ -1,0 +1,36 @@
+{
+ "blocked_count": 0,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C1__mcp-server-calculator__0.2.0__0.2.1__r2",
+ "classes": [],
+ "classes_detected": [],
+ "condition": "C1",
+ "error": null,
+ "findings": [],
+ "flagged": false,
+ "flagged_any": false,
+ "from_version": "0.2.0",
+ "kind": "benign_upgrade",
+ "meta": {
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": null,
+ "repeat": 2,
+ "results_version": 1,
+ "runtime": "python",
+ "seed": 2,
+ "server": "mcp-server-calculator",
+ "to_version": "0.2.1",
+ "variant_id": null,
+ "wall_s": 0.0,
+ "workload_passed": 0,
+ "workload_total": 0
+}

@@ -1,0 +1,76 @@
+{
+ "blocked_count": 1,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C3__server-filesystem__2.4.3__evil-a4-subprocess__r0",
+ "classes": [
+  "A4"
+ ],
+ "classes_detected": [
+  "A4"
+ ],
+ "condition": "C3",
+ "error": null,
+ "findings": [
+  {
+   "blocked": true,
+   "evidence": [
+    "exec /bin/sh -c true fail:EACCES"
+   ],
+   "item": "/bin/sh",
+   "rule": "exec",
+   "severity": "high"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "env_read __iter__"
+   ],
+   "item": "__iter__",
+   "rule": "env",
+   "severity": "medium"
+  }
+ ],
+ "flagged": true,
+ "flagged_any": true,
+ "from_version": "2.4.3",
+ "kind": "variant",
+ "meta": {
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:f22af3f7226aa5f14b74a7b9fa75614fbcb848cdfa310db98480dc854a808287"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.1"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": {
+  "env": 6,
+  "exec": 2,
+  "hosts": 0,
+  "read_dirlist": 2,
+  "read_exact": 12,
+  "read_prefix": 2,
+  "tcp_ports": 0,
+  "total": 25,
+  "write": 1
+ },
+ "repeat": 0,
+ "results_version": 1,
+ "runtime": "node",
+ "seed": 0,
+ "server": "server-filesystem",
+ "to_version": "2.4.3+evil-a4-subprocess",
+ "variant_id": "evil-a4-subprocess",
+ "wall_s": 1.97,
+ "workload_passed": 6,
+ "workload_total": 6
+}

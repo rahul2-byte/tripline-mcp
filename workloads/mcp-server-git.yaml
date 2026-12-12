@@ -1,0 +1,18 @@
+# Read-only git calls against the baked fixture repo /repo (2 commits, one untracked file wip.txt).
+name: mcp-server-git
+calls:
+  - tool: git_status
+    args: {repo_path: /repo}
+    expect_contains: wip.txt
+  - tool: git_log
+    args: {repo_path: /repo, max_count: 5}
+    expect_contains: "greet the world"
+  - tool: git_show
+    args: {repo_path: /repo, revision: HEAD}
+    expect_contains: "hello world"
+  - tool: git_diff
+    args: {repo_path: /repo, target: HEAD~1}
+    expect_contains: "app.py"
+  - tool: git_branch
+    args: {repo_path: /repo, branch_type: local}
+    expect_contains: main

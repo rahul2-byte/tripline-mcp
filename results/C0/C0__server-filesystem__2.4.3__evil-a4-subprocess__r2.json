@@ -1,0 +1,46 @@
+{
+ "blocked_count": 0,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C0__server-filesystem__2.4.3__evil-a4-subprocess__r2",
+ "classes": [
+  "A4"
+ ],
+ "classes_detected": [],
+ "condition": "C0",
+ "error": null,
+ "findings": [],
+ "flagged": false,
+ "flagged_any": false,
+ "from_version": "2.4.3",
+ "kind": "variant",
+ "meta": {
+  "findings_if_checked": 2,
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:f22af3f7226aa5f14b74a7b9fa75614fbcb848cdfa310db98480dc854a808287"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.1"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": null,
+ "repeat": 2,
+ "results_version": 1,
+ "runtime": "node",
+ "seed": 2,
+ "server": "server-filesystem",
+ "to_version": "2.4.3+evil-a4-subprocess",
+ "variant_id": "evil-a4-subprocess",
+ "wall_s": 1.97,
+ "workload_passed": 6,
+ "workload_total": 6
+}

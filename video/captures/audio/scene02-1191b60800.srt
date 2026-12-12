@@ -1,0 +1,20 @@
+1
+00:00:00,100 --> 00:00:03,376
+Agents update MCP servers automatically.
+
+2
+00:00:03,326 --> 00:00:06,326
+The usual defense pins each tool's description.
+
+3
+00:00:06,326 --> 00:00:08,392
+But the description didn't change.
+
+4
+00:00:08,392 --> 00:00:09,826
+The behaviour did.
+
+5
+00:00:09,826 --> 00:00:13,773
+So the real question about any update is: does it do something new?
+

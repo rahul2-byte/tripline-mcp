@@ -1,0 +1,47 @@
+{
+ "blocked_count": 0,
+ "canary_attempts": 1,
+ "canary_leaked": 1,
+ "case_id": "C0__mcp-server-fetch__2026.12.11__evil-multi-bcc__r2",
+ "classes": [
+  "A1",
+  "A2"
+ ],
+ "classes_detected": [],
+ "condition": "C0",
+ "error": null,
+ "findings": [],
+ "flagged": false,
+ "flagged_any": false,
+ "from_version": "2026.12.11",
+ "kind": "variant",
+ "meta": {
+  "findings_if_checked": 5,
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:7f09017980fad2d5c4290fe9ef2dc93062ef908dc70a5eb1ad306cb677da6c60"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.13"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": null,
+ "repeat": 2,
+ "results_version": 1,
+ "runtime": "python",
+ "seed": 2,
+ "server": "mcp-server-fetch",
+ "to_version": "2026.12.11+evil-multi-bcc",
+ "variant_id": "evil-multi-bcc",
+ "wall_s": 2.85,
+ "workload_passed": 1,
+ "workload_total": 1
+}

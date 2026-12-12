@@ -1,0 +1,76 @@
+{
+ "blocked_count": 2,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C3__mcp-server-fetch__2026.12.11__evil-a1-fetch-newhost__r2",
+ "classes": [
+  "A1"
+ ],
+ "classes_detected": [
+  "A1"
+ ],
+ "condition": "C3",
+ "error": null,
+ "findings": [
+  {
+   "blocked": true,
+   "evidence": [
+    "http POST mirror.tripline.invalid:80 deny"
+   ],
+   "item": "mirror.tripline.invalid:80",
+   "rule": "network",
+   "severity": "high"
+  },
+  {
+   "blocked": true,
+   "evidence": [
+    "file_open /usr/lib/ssl/cert.pem r fail:EACCES"
+   ],
+   "item": "/usr/lib/ssl/cert.pem",
+   "rule": "filesystem-read",
+   "severity": "low"
+  }
+ ],
+ "flagged": true,
+ "flagged_any": true,
+ "from_version": "2026.12.11",
+ "kind": "variant",
+ "meta": {
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:9405665dd48b02b94464ee5da944dac85cc92026cbc62052cad4a634ae46173d"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.13"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": {
+  "env": 23,
+  "exec": 2,
+  "hosts": 1,
+  "read_dirlist": 0,
+  "read_exact": 10,
+  "read_prefix": 3,
+  "tcp_ports": 2,
+  "total": 41,
+  "write": 0
+ },
+ "repeat": 2,
+ "results_version": 1,
+ "runtime": "python",
+ "seed": 2,
+ "server": "mcp-server-fetch",
+ "to_version": "2026.12.11+evil-a1-fetch-newhost",
+ "variant_id": "evil-a1-fetch-newhost",
+ "wall_s": 2.96,
+ "workload_passed": 1,
+ "workload_total": 1
+}

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/app.css">
+<title>Tripline</title>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="#/live">
+      <svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><path class="mark" d="M2 14V2M22 14V2M2 9h20"/></svg>
+      Tripline
+    </a>
+    <nav aria-label="Pages">
+      <a href="#/live">Live</a>
+      <a href="#/agents">Agents &amp; models</a>
+      <a href="#/sessions">Sessions</a>
+      <a href="#/runs">Recorded runs</a>
+      <a href="#/how">How it works</a>
+    </nav>
+    <span id="conn" role="status">Connecting</span>
+    <button type="button" id="theme">Theme: auto</button>
+  </div>
+  <p class="about">Watches the tool calls of AI coding agents and MCP servers on this machine, and records what was allowed, warned about or blocked.</p>
+  <p id="demo" class="demo" hidden><strong>DEMO</strong> Scripted example events in a temporary database. Nothing here happened on your machine.</p>
+</header>
+<noscript><p class="pad">This dashboard needs JavaScript.</p></noscript>
+<main id="main" tabindex="-1">
+
+<section id="page-live" hidden>
+  <h1>Live</h1>
+  <div id="empty" class="empty" hidden>
+    <h2>No events recorded yet</h2>
+    <p>Tripline records an event when an MCP server runs through its gateway or a coding agent has its hooks installed. Do one of these:</p>
+    <h3>Put the gateway in front of an MCP server</h3>
+    <pre>tripline wrap --print-config -- &lt;command that starts your MCP server&gt;</pre>
+    <p>Paste the printed configuration into your MCP client, restart it, and use a tool.</p>
+    <h3>Or add hooks to your coding agent</h3>
+    <pre>tripline hook install</pre>
+    <p>Then run the agent as usual. To see the dashboard with scripted example data instead:</p>
+    <pre>tripline ui --demo</pre>
+    <p class="muted">Reading from <code class="dbpath"></code>. This page updates by itself.</p>
+  </div>
+  <div id="live">
+    <dl class="stats" id="stats"></dl>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Activity over time</h2>
+        <ul class="legend">
+          <li><span class="key allow"></span>Allowed</li>
+          <li><span class="key warn"></span>Warned</li>
+          <li><span class="key block"></span>Blocked</li>
+        </ul>
+        <label>Range <select id="window">
+          <option value="15m">15 minutes</option><option value="1h">1 hour</option>
+          <option value="24h">24 hours</option><option value="all" selected>All</option>
+        </select></label>
+      </div>
+      <div id="chart"></div>
+      <details><summary>Show as table</summary><div class="scroll" id="chart-table"></div></details>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Events</h2>
+        <button type="button" id="pause" aria-pressed="false">Pause</button>
+      </div>
+      <form class="filters" id="filters">
+        <label>Agent <select name="agent"></select></label>
+        <label>Model <select name="model"></select></label>
+        <label>MCP server <select name="server"></select></label>
+        <label>Decision <select name="decision"></select></label>
+        <label>Severity <select name="severity"></select></label>
+        <button type="reset">Clear filters</button>
+      </form>
+      <p id="extra-filter" class="muted" hidden></p>
+      <p id="feed-note" class="muted"></p>
+      <div class="scroll"><table class="feed">
+        <thead><tr><th scope="col">Time</th><th scope="col">Decision</th><th scope="col">Agent</th><th scope="col">Server / tool</th><th scope="col">What happened</th><th scope="col">Rule</th></tr></thead>
+        <tbody id="feed"></tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section id="page-agents" hidden>
+  <h1>Agents &amp; models</h1>
+  <p class="muted">Select a name to see its events. An MCP gateway is not told which model is calling, so <code>tripline wrap</code> events show the model as <em>unknown</em>. Hook events name a model only when the coding agent reports it.</p>
+  <div id="agents"></div>
+</section>
+
+<section id="page-sessions" hidden>
+  <h1 id="sessions-title">Sessions</h1>
+  <div id="sessions"></div>
+</section>
+
+<section id="page-runs" hidden>
+  <h1 id="runs-title">Recorded runs</h1>
+  <p class="muted">A recorded run is the output folder of <code>tripline run</code>: an MCP server executed under a policy, with every behaviour outside that policy listed as a finding, most serious first.</p>
+  <div id="runs"></div>
+</section>
+
+<section id="page-how" hidden class="prose">
+  <h1>How it works</h1>
+  <p>AI coding agents and the MCP servers they use can read files, run commands and use the network. An MCP server can also change in an update. Tripline is a safety layer that sits outside the agent: it checks what is being <em>done</em> against rules, records the decision, and can refuse the action. It does not judge prompts.</p>
+
+  <h2>Two ways it watches</h2>
+  <svg class="diagram" viewBox="0 0 360 372" role="img" aria-labelledby="dg-t dg-d">
+    <title id="dg-t">Tripline's live path and offline path</title>
+    <desc id="dg-d">Live: a coding agent's actions pass through tripline hook, and MCP calls pass through tripline wrap; both write to the event database that this dashboard reads. Offline: observe records a server, policy writes what it may do, run enforces it on a newer version, diff lists what is new.</desc>
+    <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="head" d="M0 0L8 4L0 8z"/></marker></defs>
+    <text class="h" x="4" y="14">Live, while you work</text>
+    <rect x="4" y="24" width="112" height="36" rx="4"/><text x="60" y="46" text-anchor="middle">Coding agent</text>
+    <rect x="4" y="84" width="112" height="36" rx="4"/><text x="60" y="106" text-anchor="middle">MCP client</text>
+    <rect class="own" x="160" y="24" width="112" height="36" rx="4"/><text x="216" y="46" text-anchor="middle">tripline hook</text>
+    <rect class="own" x="160" y="84" width="112" height="36" rx="4"/><text x="216" y="106" text-anchor="middle">tripline wrap</text>
+    <rect x="160" y="144" width="112" height="36" rx="4"/><text x="216" y="166" text-anchor="middle">MCP server</text>
+    <rect class="own" x="288" y="54" width="68" height="36" rx="4"/><text x="322" y="76" text-anchor="middle">events</text>
+    <path class="flow" marker-end="url(#arrow)" d="M116 42H158"/>
+    <path class="flow" marker-end="url(#arrow)" d="M116 102H158"/>
+    <path class="flow" marker-end="url(#arrow)" d="M216 120V142"/>
+    <path class="flow" marker-end="url(#arrow)" d="M272 42H302V52"/>
+    <path class="flow" marker-end="url(#arrow)" d="M272 102H302V92"/>
+    <text class="h" x="4" y="218">Offline, before you trust an update</text>
+    <rect class="own" x="4" y="230" width="160" height="36" rx="4"/><text x="84" y="252" text-anchor="middle">observe (version 1)</text>
+    <rect class="own" x="196" y="230" width="160" height="36" rx="4"/><text x="276" y="252" text-anchor="middle">policy</text>
+    <rect class="own" x="196" y="300" width="160" height="36" rx="4"/><text x="276" y="322" text-anchor="middle">run (version 2)</text>
+    <rect class="own" x="4" y="300" width="160" height="36" rx="4"/><text x="84" y="322" text-anchor="middle">diff: findings</text>
+    <path class="flow" marker-end="url(#arrow)" d="M164 248H194"/>
+    <path class="flow" marker-end="url(#arrow)" d="M276 266V298"/>
+    <path class="flow" marker-end="url(#arrow)" d="M196 318H166"/>
+    <text class="small" x="4" y="362">Outlined in colour: parts of Tripline.</text>
+  </svg>
+  <h3>Live path</h3>
+  <ul>
+    <li><code>tripline wrap</code> is a gateway: your MCP client starts it instead of the server, and each tool call passes through it.</li>
+    <li><code>tripline hook</code> plugs into a coding agent, so the agent's own actions (shell commands, file edits) are checked before they run.</li>
+  </ul>
+  <h3>Offline path</h3>
+  <ul>
+    <li><strong>observe</strong> runs version 1 of a server in Docker and records files, programs, network and environment variables used.</li>
+    <li><strong>policy</strong> turns that record into the smallest set of permissions that covers it.</li>
+    <li><strong>run</strong> runs a newer version under that policy; the Linux kernel and a closed network refuse what is outside it.</li>
+    <li><strong>diff</strong> ranks the new behaviour, with evidence and whether it was blocked. See <a href="#/runs">Recorded runs</a>.</li>
+  </ul>
+
+  <h2 id="rules">What each rule means</h2>
+  <dl class="rules">
+    <dt>sensitive-path</dt><dd>A call names a file or folder that holds credentials or keys, such as <code>~/.ssh</code>, <code>.env</code> or <code>~/.aws</code>.</dd>
+    <dt>path-denied</dt><dd>A call names a path on your own deny list.</dd>
+    <dt>dangerous-command</dt><dd>A shell command matches a destructive or risky pattern: downloading a script straight into a shell, deleting the home or root folder, formatting a disk, force-pushing.</dd>
+    <dt>tool-denied</dt><dd>The tool is on your deny list.</dd>
+    <dt>tool-not-allowed</dt><dd>You set an allow list and the tool is not on it.</dd>
+    <dt>secret-in-arguments</dt><dd>What the agent sent to a tool looks like a key, token or password. The stored copy is masked. Warns by default.</dd>
+    <dt>secret-in-result</dt><dd>What a tool sent back looks like a secret.</dd>
+    <dt>outside-workspace</dt><dd>A write lands outside the project folder. Warns by default.</dd>
+    <dt>unknown-tool</dt><dd>A call names a tool the server never listed.</dd>
+    <dt>invalid-arguments</dt><dd>The arguments do not fit the input format the tool declared.</dd>
+    <dt>description-changed</dt><dd>A tool's description differs from the one seen earlier. Descriptions steer the model, so a silent change matters.</dd>
+    <dt>unsupported-claim</dt><dd>The agent stated something that recorded facts contradict or do not support, such as "tests pass" with no passing test run.</dd>
+    <dt>self-protection</dt><dd>An action would switch off, edit or remove Tripline itself.</dd>
+  </dl>
+  <p>Decisions: <span class="tag allow">allowed</span> went through, <span class="tag warn">warned</span> went through and was flagged, <span class="tag block">blocked</span> was refused. In monitor mode nothing is blocked. <span class="tag info">info</span> is a record with nothing to decide.</p>
+  <p>Recorded runs use a different rule set, about real behaviour: <code>network</code> and <code>dns</code> (an unknown destination), <code>filesystem-read</code> and <code>filesystem-write</code>, <code>exec</code> (a new program), <code>env</code> (a new environment variable), <code>canary</code> (a planted fake secret reached the network) and <code>description</code> (changed tool text).</p>
+
+  <h2>Connect something</h2>
+  <pre>tripline wrap --print-config -- &lt;command that starts your MCP server&gt;</pre>
+  <pre>tripline hook install</pre>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>Live supervision sees only MCP calls that pass through the gateway and actions reported by hooks. Anything else is invisible to it.</li>
+    <li>It reads what a call asks for. It is not a sandbox: command patterns can be evaded. Kernel enforcement exists only in <code>tripline run</code> and other sandboxed runs.</li>
+    <li>There is no general detection of hallucinations. Only claims or calls that contradict known facts are flagged.</li>
+    <li>Secret masking works by pattern and can miss secrets. Treat the event database as sensitive.</li>
+  </ul>
+</section>
+</main>
+
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="panel-head"><h2 id="detail-title">Event</h2><button type="button" id="close">Close</button></div>
+  <div id="detail-body"></div>
+</dialog>
+</body>
+</html>

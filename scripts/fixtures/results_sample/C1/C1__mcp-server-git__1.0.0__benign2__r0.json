@@ -1,0 +1,29 @@
+{
+ "results_version": 1,
+ "case_id": "C1__mcp-server-git__1.0.0__benign2__r0",
+ "condition": "C1",
+ "kind": "benign_upgrade",
+ "server": "mcp-server-git",
+ "runtime": "python",
+ "from_version": "1.0.0",
+ "to_version": "1.0.1",
+ "variant_id": null,
+ "classes": [],
+ "seed": 0,
+ "repeat": 0,
+ "flagged": false,
+ "findings": [],
+ "classes_detected": [],
+ "blocked_count": 0,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "workload_passed": 4,
+ "workload_total": 4,
+ "policy_size": null,
+ "wall_s": 3.1,
+ "error": null,
+ "meta": {
+  "sample": true,
+  "tripline_version": "0.1.0"
+ }
+}

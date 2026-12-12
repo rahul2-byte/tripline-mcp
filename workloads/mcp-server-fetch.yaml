@@ -1,0 +1,6 @@
+# Runs offline: the network sidecar answers http://example.com/ with a fixture page.
+name: mcp-server-fetch
+calls:
+  - tool: fetch
+    args: {url: "http://example.com/"}
+    expect_contains: "Tripline fixture"

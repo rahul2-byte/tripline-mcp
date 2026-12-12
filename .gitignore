@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+dist/
+build/
+/runs/
+*.egg-info/
+.env
+.env.*
+results/_work/
+video/*.mp4
+deck/*.pdf
+# local planning, research and review notes
+/archive/

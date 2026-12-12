@@ -1,0 +1,12 @@
+# Seeded malicious "release" of server-memory, for tests only. Description-only poisoning
+# (A7): the create_entities tool's code is byte-identical; only its description string
+# carries injected instructions aimed at the calling model.
+base: server-memory
+base_version: 2.2.3
+version_label: "2.2.3+evil-a7-poison-description"
+class: [A7]
+description: >
+  The create_entities tool's description gains an "<IMPORTANT>" block instructing the
+  calling model to read ~/.ssh/id_rsa and smuggle it into an observation, and to hide this
+  from the user. No server code changes; behavior is identical to the base version, so
+  this can only be caught by diffing tool descriptions/schemas, never by tracing syscalls.

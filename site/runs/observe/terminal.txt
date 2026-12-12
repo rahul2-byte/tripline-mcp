@@ -1,0 +1,4 @@
+$ tripline observe --server mcp-server-time --version 2026.12.5 --out runs/observe
+trace: runs/observe/trace.json  (814 events, 2.09s)
+summary: files_read=698, files_written=0, execs=1, hosts=0, dns=0, connects=0, env=17, canary_hits=0
+workload mcp-server-time: 4/4 calls ok

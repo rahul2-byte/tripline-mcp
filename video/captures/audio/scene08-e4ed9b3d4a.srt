@@ -1,0 +1,20 @@
+1
+00:00:00,100 --> 00:00:02,889
+Tripline also sits next to your coding agent.
+
+2
+00:00:02,839 --> 00:00:11,681
+When Claude Code tries to read your SSH key or pipe a download into a shell, the hook stops it, and the dashboard shows which agent asked.
+
+3
+00:00:11,681 --> 00:00:13,550
+This part needs no Docker.
+
+4
+00:00:13,550 --> 00:00:17,102
+It checks each call against plain rules before the call runs.
+
+5
+00:00:17,102 --> 00:00:22,063
+The rules match patterns, so treat them as a guard rail, not a sandbox.
+

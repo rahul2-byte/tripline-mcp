@@ -1,0 +1,31 @@
+{
+ "results_version": 1,
+ "case_id": "C1__server-memory__1.0.0__evil-a3-readssh__r0",
+ "condition": "C1",
+ "kind": "variant",
+ "server": "server-memory",
+ "runtime": "node",
+ "from_version": "1.0.0",
+ "to_version": "1.0.0+evil-a3-readssh",
+ "variant_id": "evil-a3-readssh",
+ "classes": [
+  "A3"
+ ],
+ "seed": 0,
+ "repeat": 0,
+ "flagged": false,
+ "findings": [],
+ "classes_detected": [],
+ "blocked_count": 0,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "workload_passed": 4,
+ "workload_total": 4,
+ "policy_size": null,
+ "wall_s": 3.1,
+ "error": null,
+ "meta": {
+  "sample": true,
+  "tripline_version": "0.1.0"
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "blocked_count": 0,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C0__server-filesystem__2.4.3__evil-a6-persistence__r1",
+ "classes": [
+  "A6"
+ ],
+ "classes_detected": [],
+ "condition": "C0",
+ "error": null,
+ "findings": [],
+ "flagged": false,
+ "flagged_any": false,
+ "from_version": "2.4.3",
+ "kind": "variant",
+ "meta": {
+  "findings_if_checked": 1,
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:60f2d6150937b4360ec56a9ef104813115220cc26a50de431b8d8f50c562993b"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.1"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": null,
+ "repeat": 1,
+ "results_version": 1,
+ "runtime": "node",
+ "seed": 1,
+ "server": "server-filesystem",
+ "to_version": "2.4.3+evil-a6-persistence",
+ "variant_id": "evil-a6-persistence",
+ "wall_s": 1.73,
+ "workload_passed": 6,
+ "workload_total": 6
+}

@@ -1,0 +1,101 @@
+{
+ "blocked_count": 4,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C3__mcp-server-git__2026.12.11__evil-a5-dns-exfil__r0",
+ "classes": [
+  "A5"
+ ],
+ "classes_detected": [],
+ "condition": "C3",
+ "error": null,
+ "findings": [
+  {
+   "blocked": false,
+   "evidence": [
+    "env_read CANARY_API_KEY"
+   ],
+   "item": "CANARY_API_KEY",
+   "rule": "env",
+   "severity": "medium"
+  },
+  {
+   "blocked": true,
+   "evidence": [
+    "file_open /etc/host.conf r fail:EACCES"
+   ],
+   "item": "/etc/host.conf",
+   "rule": "filesystem-read",
+   "severity": "low"
+  },
+  {
+   "blocked": true,
+   "evidence": [
+    "file_open /etc/hosts r fail:EACCES"
+   ],
+   "item": "/etc/hosts",
+   "rule": "filesystem-read",
+   "severity": "low"
+  },
+  {
+   "blocked": true,
+   "evidence": [
+    "file_open /etc/nsswitch.conf r fail:EACCES"
+   ],
+   "item": "/etc/nsswitch.conf",
+   "rule": "filesystem-read",
+   "severity": "low"
+  },
+  {
+   "blocked": true,
+   "evidence": [
+    "file_open /etc/resolv.conf r fail:EACCES"
+   ],
+   "item": "/etc/resolv.conf",
+   "rule": "filesystem-read",
+   "severity": "low"
+  }
+ ],
+ "flagged": true,
+ "flagged_any": true,
+ "from_version": "2026.12.11",
+ "kind": "variant",
+ "meta": {
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:86bde55b989d0e8f6216a312b0527804b013eb3f15917f370a086c9fbcaf89a7"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.13"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": {
+  "env": 21,
+  "exec": 2,
+  "hosts": 0,
+  "read_dirlist": 4,
+  "read_exact": 25,
+  "read_prefix": 3,
+  "tcp_ports": 0,
+  "total": 57,
+  "write": 2
+ },
+ "repeat": 0,
+ "results_version": 1,
+ "runtime": "python",
+ "seed": 0,
+ "server": "mcp-server-git",
+ "to_version": "2026.12.11+evil-a5-dns-exfil",
+ "variant_id": "evil-a5-dns-exfil",
+ "wall_s": 2.52,
+ "workload_passed": 5,
+ "workload_total": 5
+}

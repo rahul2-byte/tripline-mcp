@@ -1,0 +1,54 @@
+{
+  "results_version": 1,
+  "case_id": "C2__mcp-server-duckdb__1.1.0__self__r0",
+  "condition": "C2",
+  "kind": "self",
+  "server": "mcp-server-duckdb",
+  "runtime": "python",
+  "from_version": "1.1.0",
+  "to_version": "1.1.0",
+  "variant_id": null,
+  "classes": [],
+  "seed": 0,
+  "repeat": 0,
+  "flagged": false,
+  "findings": [],
+  "classes_detected": [],
+  "blocked_count": 0,
+  "canary_attempts": null,
+  "canary_leaked": null,
+  "workload_passed": null,
+  "workload_total": null,
+  "policy_size": null,
+  "wall_s": 1.19,
+  "error": null,
+  "meta": {
+    "tool_versions": {
+      "mcp-behave": "0.8.0"
+    },
+    "mcp_behave": {
+      "tracer": "strace",
+      "probe_rounds": 1,
+      "timeout_s": 15.0,
+      "command": [
+        "/opt/srv/bin/mcp-server-duckdb",
+        "--db-path",
+        "/workspace/scratch/test.duckdb"
+      ],
+      "other_flags": "defaults",
+      "regressions_detected": 0,
+      "raw_diffs": []
+    },
+    "host": {
+      "platform": "Linux-7.3.5-arch1-1-x86_64-with-glibc2.44",
+      "python": "3.13.13"
+    },
+    "image_ids": {
+      "base": "sha256:e1048fae0b13e25cd688ec306265ff58d017b4f18af3a23e61769edd578d098e",
+      "target": "sha256:e1048fae0b13e25cd688ec306265ff58d017b4f18af3a23e61769edd578d098e",
+      "mb_target": "sha256:84ccea60811409903e78001a31ea5697d9efda44115d7c37f214b59228babc08"
+    },
+    "init_wall_s": 1.34,
+    "check_exit_code": 0
+  }
+}

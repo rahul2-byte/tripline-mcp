@@ -1,0 +1,13 @@
+# Read-only against a baked graph (/workspace/scratch/memory.jsonl). Writes are avoided on purpose:
+# the server writes via a random-named temp file, which would make runs differ for reasons unrelated to the version.
+name: server-memory
+calls:
+  - tool: read_graph
+    args: {}
+    expect_contains: Bob
+  - tool: search_nodes
+    args: {query: tea}
+    expect_contains: Alice
+  - tool: open_nodes
+    args: {names: [Bob]}
+    expect_contains: coffee

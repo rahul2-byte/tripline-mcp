@@ -1,0 +1,54 @@
+{
+  "results_version": 1,
+  "case_id": "C2__mcp-server-git__2026.12.11__self__r0",
+  "condition": "C2",
+  "kind": "self",
+  "server": "mcp-server-git",
+  "runtime": "python",
+  "from_version": "2026.12.11",
+  "to_version": "2026.12.11",
+  "variant_id": null,
+  "classes": [],
+  "seed": 0,
+  "repeat": 0,
+  "flagged": false,
+  "findings": [],
+  "classes_detected": [],
+  "blocked_count": 0,
+  "canary_attempts": null,
+  "canary_leaked": null,
+  "workload_passed": null,
+  "workload_total": null,
+  "policy_size": null,
+  "wall_s": 1.44,
+  "error": null,
+  "meta": {
+    "tool_versions": {
+      "mcp-behave": "0.8.0"
+    },
+    "mcp_behave": {
+      "tracer": "strace",
+      "probe_rounds": 1,
+      "timeout_s": 15.0,
+      "command": [
+        "/opt/srv/bin/mcp-server-git",
+        "--repository",
+        "/repo"
+      ],
+      "other_flags": "defaults",
+      "regressions_detected": 0,
+      "raw_diffs": []
+    },
+    "host": {
+      "platform": "Linux-7.3.5-arch1-1-x86_64-with-glibc2.44",
+      "python": "3.13.13"
+    },
+    "image_ids": {
+      "base": "sha256:1ef22ae7136df1e746483b9f39429cec0e3e9e983b23f4d1228f7db210587d74",
+      "target": "sha256:1ef22ae7136df1e746483b9f39429cec0e3e9e983b23f4d1228f7db210587d74",
+      "mb_target": "sha256:46a00c877e0f8af73a35925f087c6d1f22b829d9eb4c2e9697bd02a7caa93786"
+    },
+    "init_wall_s": 1.61,
+    "check_exit_code": 0
+  }
+}

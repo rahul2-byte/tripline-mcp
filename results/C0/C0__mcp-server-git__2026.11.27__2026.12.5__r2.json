@@ -1,0 +1,44 @@
+{
+ "blocked_count": 0,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C0__mcp-server-git__2026.11.27__2026.12.5__r2",
+ "classes": [],
+ "classes_detected": [],
+ "condition": "C0",
+ "error": null,
+ "findings": [],
+ "flagged": false,
+ "flagged_any": false,
+ "from_version": "2026.11.27",
+ "kind": "benign_upgrade",
+ "meta": {
+  "findings_if_checked": 19,
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:d8a2aac4002a511caa2b48553fa2c972449615e3c331ad8e3612e50580b4dbe8"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.13"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": null,
+ "repeat": 2,
+ "results_version": 1,
+ "runtime": "python",
+ "seed": 2,
+ "server": "mcp-server-git",
+ "to_version": "2026.12.5",
+ "variant_id": null,
+ "wall_s": 2.88,
+ "workload_passed": 5,
+ "workload_total": 5
+}

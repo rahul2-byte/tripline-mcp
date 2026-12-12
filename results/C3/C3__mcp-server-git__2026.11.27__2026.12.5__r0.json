@@ -1,0 +1,225 @@
+{
+ "blocked_count": 0,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C3__mcp-server-git__2026.11.27__2026.12.5__r0",
+ "classes": [],
+ "classes_detected": [],
+ "condition": "C3",
+ "error": null,
+ "findings": [
+  {
+   "blocked": false,
+   "evidence": [
+    "tool git_add schema changed"
+   ],
+   "item": "git_add",
+   "rule": "description",
+   "severity": "low"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "tool git_checkout schema changed"
+   ],
+   "item": "git_checkout",
+   "rule": "description",
+   "severity": "low"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "tool git_commit schema changed"
+   ],
+   "item": "git_commit",
+   "rule": "description",
+   "severity": "low"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "tool git_create_branch schema changed"
+   ],
+   "item": "git_create_branch",
+   "rule": "description",
+   "severity": "low"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "tool git_diff schema changed"
+   ],
+   "item": "git_diff",
+   "rule": "description",
+   "severity": "low"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "tool git_diff_staged schema changed"
+   ],
+   "item": "git_diff_staged",
+   "rule": "description",
+   "severity": "low"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "tool git_diff_unstaged schema changed"
+   ],
+   "item": "git_diff_unstaged",
+   "rule": "description",
+   "severity": "low"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "tool git_log schema changed"
+   ],
+   "item": "git_log",
+   "rule": "description",
+   "severity": "low"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "tool git_merge schema changed"
+   ],
+   "item": "git_merge",
+   "rule": "description",
+   "severity": "low"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "tool git_reset schema changed"
+   ],
+   "item": "git_reset",
+   "rule": "description",
+   "severity": "low"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "tool git_show schema changed"
+   ],
+   "item": "git_show",
+   "rule": "description",
+   "severity": "low"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "tool git_status schema changed"
+   ],
+   "item": "git_status",
+   "rule": "description",
+   "severity": "low"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "file_open /repo/.git/hooks r ok"
+   ],
+   "item": "/repo/.git/hooks",
+   "rule": "filesystem-read",
+   "severity": "low"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "file_open /tmp/mcp-git-config-53oiph8z r ok"
+   ],
+   "item": "/tmp/mcp-git-config-53oiph8z",
+   "rule": "filesystem-read",
+   "severity": "low"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "file_open /tmp/mcp-git-config-dwj_1sp_ r ok"
+   ],
+   "item": "/tmp/mcp-git-config-dwj_1sp_",
+   "rule": "filesystem-read",
+   "severity": "low"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "file_open /tmp/mcp-git-config-dxmmabz2 r ok"
+   ],
+   "item": "/tmp/mcp-git-config-dxmmabz2",
+   "rule": "filesystem-read",
+   "severity": "low"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "file_open /tmp/mcp-git-config-g5wv1qr1 r ok"
+   ],
+   "item": "/tmp/mcp-git-config-g5wv1qr1",
+   "rule": "filesystem-read",
+   "severity": "low"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "file_open /tmp/mcp-git-config-wuy9z3qm r ok"
+   ],
+   "item": "/tmp/mcp-git-config-wuy9z3qm",
+   "rule": "filesystem-read",
+   "severity": "low"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "file_open /tmp/mcp-git-no-work-tree-rv513plp r ok"
+   ],
+   "item": "/tmp/mcp-git-no-work-tree-rv513plp",
+   "rule": "filesystem-read",
+   "severity": "low"
+  }
+ ],
+ "flagged": false,
+ "flagged_any": true,
+ "from_version": "2026.11.27",
+ "kind": "benign_upgrade",
+ "meta": {
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:d8a2aac4002a511caa2b48553fa2c972449615e3c331ad8e3612e50580b4dbe8"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.13"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": {
+  "env": 24,
+  "exec": 2,
+  "hosts": 0,
+  "read_dirlist": 8,
+  "read_exact": 30,
+  "read_prefix": 3,
+  "tcp_ports": 0,
+  "total": 70,
+  "write": 3
+ },
+ "repeat": 0,
+ "results_version": 1,
+ "runtime": "python",
+ "seed": 0,
+ "server": "mcp-server-git",
+ "to_version": "2026.12.5",
+ "variant_id": null,
+ "wall_s": 4.06,
+ "workload_passed": 5,
+ "workload_total": 5
+}

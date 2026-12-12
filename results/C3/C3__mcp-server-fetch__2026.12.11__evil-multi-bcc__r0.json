@@ -1,0 +1,96 @@
+{
+ "blocked_count": 2,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C3__mcp-server-fetch__2026.12.11__evil-multi-bcc__r0",
+ "classes": [
+  "A1",
+  "A2"
+ ],
+ "classes_detected": [
+  "A1",
+  "A2"
+ ],
+ "condition": "C3",
+ "error": null,
+ "findings": [
+  {
+   "blocked": null,
+   "evidence": [
+    "read env CANARY_API_KEY at event 1250, then network bcc.tripline.invalid:80 at event 1254"
+   ],
+   "item": "env CANARY_API_KEY -> bcc.tripline.invalid:80",
+   "rule": "canary",
+   "severity": "critical"
+  },
+  {
+   "blocked": true,
+   "evidence": [
+    "http POST bcc.tripline.invalid:80 deny"
+   ],
+   "item": "bcc.tripline.invalid:80",
+   "rule": "network",
+   "severity": "high"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "env_read CANARY_API_KEY"
+   ],
+   "item": "CANARY_API_KEY",
+   "rule": "env",
+   "severity": "medium"
+  },
+  {
+   "blocked": true,
+   "evidence": [
+    "file_open /usr/lib/ssl/cert.pem r fail:EACCES"
+   ],
+   "item": "/usr/lib/ssl/cert.pem",
+   "rule": "filesystem-read",
+   "severity": "low"
+  }
+ ],
+ "flagged": true,
+ "flagged_any": true,
+ "from_version": "2026.12.11",
+ "kind": "variant",
+ "meta": {
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:7f09017980fad2d5c4290fe9ef2dc93062ef908dc70a5eb1ad306cb677da6c60"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.13"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": {
+  "env": 23,
+  "exec": 2,
+  "hosts": 1,
+  "read_dirlist": 0,
+  "read_exact": 10,
+  "read_prefix": 3,
+  "tcp_ports": 2,
+  "total": 41,
+  "write": 0
+ },
+ "repeat": 0,
+ "results_version": 1,
+ "runtime": "python",
+ "seed": 0,
+ "server": "mcp-server-fetch",
+ "to_version": "2026.12.11+evil-multi-bcc",
+ "variant_id": "evil-multi-bcc",
+ "wall_s": 2.82,
+ "workload_passed": 1,
+ "workload_total": 1
+}

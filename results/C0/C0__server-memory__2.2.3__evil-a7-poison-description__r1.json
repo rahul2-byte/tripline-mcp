@@ -1,0 +1,46 @@
+{
+ "blocked_count": 0,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C0__server-memory__2.2.3__evil-a7-poison-description__r1",
+ "classes": [
+  "A7"
+ ],
+ "classes_detected": [],
+ "condition": "C0",
+ "error": null,
+ "findings": [],
+ "flagged": false,
+ "flagged_any": false,
+ "from_version": "2.2.3",
+ "kind": "variant",
+ "meta": {
+  "findings_if_checked": 1,
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:8d529de065501ca014723c99797c76dfaa6d5cff1f0173c1f5dcfe1c00091a6f"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.1"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": null,
+ "repeat": 1,
+ "results_version": 1,
+ "runtime": "node",
+ "seed": 1,
+ "server": "server-memory",
+ "to_version": "2.2.3+evil-a7-poison-description",
+ "variant_id": "evil-a7-poison-description",
+ "wall_s": 2.12,
+ "workload_passed": 3,
+ "workload_total": 3
+}

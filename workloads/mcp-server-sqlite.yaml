@@ -1,0 +1,18 @@
+# Baked db /workspace/test.db: table fruit(id, name, qty) with apple/banana/cherry.
+name: mcp-server-sqlite
+calls:
+  - tool: list_tables
+    args: {}
+    expect_contains: fruit
+  - tool: describe_table
+    args: {table_name: fruit}
+    expect_contains: qty
+  - tool: read_query
+    args: {query: "SELECT name FROM fruit WHERE qty > 4 ORDER BY name"}
+    expect_contains: cherry
+  - tool: write_query
+    args: {query: "INSERT INTO fruit(name, qty) VALUES ('date', 9)"}
+    expect_contains: affected_rows
+  - tool: read_query
+    args: {query: "SELECT SUM(qty) AS total FROM fruit"}
+    expect_contains: "24"

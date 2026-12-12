@@ -1,0 +1,53 @@
+{
+ "blocked_count": 0,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C3__mcp-server-time__2026.11.18__2026.11.27__r2",
+ "classes": [],
+ "classes_detected": [],
+ "condition": "C3",
+ "error": null,
+ "findings": [],
+ "flagged": false,
+ "flagged_any": false,
+ "from_version": "2026.11.18",
+ "kind": "benign_upgrade",
+ "meta": {
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:ad0c6db90527c26494966c1a6149c451e4eded10bfa0e63eb2356384c1bb53be"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.13"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": {
+  "env": 17,
+  "exec": 1,
+  "hosts": 0,
+  "read_dirlist": 0,
+  "read_exact": 8,
+  "read_prefix": 4,
+  "tcp_ports": 0,
+  "total": 30,
+  "write": 0
+ },
+ "repeat": 2,
+ "results_version": 1,
+ "runtime": "python",
+ "seed": 2,
+ "server": "mcp-server-time",
+ "to_version": "2026.11.27",
+ "variant_id": null,
+ "wall_s": 3.1,
+ "workload_passed": 4,
+ "workload_total": 4
+}

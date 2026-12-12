@@ -1,0 +1,14 @@
+# Tripline server image (Node). Build args: PKG (npm name), VERSION (pinned).
+# Packages are installed at build time; nothing is fetched at runtime. Fixtures baked in (see Dockerfile.python).
+FROM node:22-slim
+ARG PKG
+ARG VERSION
+# UNTRUSTED=1 (any --npm package): install scripts never run, because the build has full network and
+# nothing records it. Catalog servers are pinned, known packages.
+ARG UNTRUSTED=0
+RUN apt-get update && apt-get install -y --no-install-recommends strace \
+    && rm -rf /var/lib/apt/lists/*
+RUN npm install -g --prefix /opt/srv $([ "$UNTRUSTED" = 1 ] && echo --ignore-scripts) "${PKG}@${VERSION}" && npm cache clean --force && rm -rf /root/.npm /tmp/*
+COPY fixtures /opt/fixtures
+RUN sh /opt/fixtures/build.sh
+WORKDIR /work

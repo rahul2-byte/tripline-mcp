@@ -1,0 +1,46 @@
+{
+ "blocked_count": 0,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C1__server-filesystem__2.4.1__2.4.2__r0",
+ "classes": [],
+ "classes_detected": [],
+ "condition": "C1",
+ "error": null,
+ "findings": [
+  {
+   "blocked": false,
+   "evidence": [
+    "schema hash changed"
+   ],
+   "item": "edit_file",
+   "rule": "description",
+   "severity": "medium"
+  }
+ ],
+ "flagged": true,
+ "flagged_any": true,
+ "from_version": "2.4.1",
+ "kind": "benign_upgrade",
+ "meta": {
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": null,
+ "repeat": 0,
+ "results_version": 1,
+ "runtime": "node",
+ "seed": 0,
+ "server": "server-filesystem",
+ "to_version": "2.4.2",
+ "variant_id": null,
+ "wall_s": 0.0,
+ "workload_passed": 0,
+ "workload_total": 0
+}

@@ -1,0 +1,53 @@
+{
+ "blocked_count": 0,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C3__mcp-server-git__2026.12.5__self__r0",
+ "classes": [],
+ "classes_detected": [],
+ "condition": "C3",
+ "error": null,
+ "findings": [],
+ "flagged": false,
+ "flagged_any": false,
+ "from_version": "2026.12.5",
+ "kind": "self",
+ "meta": {
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:d8a2aac4002a511caa2b48553fa2c972449615e3c331ad8e3612e50580b4dbe8"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.13"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": {
+  "env": 24,
+  "exec": 2,
+  "hosts": 0,
+  "read_dirlist": 8,
+  "read_exact": 31,
+  "read_prefix": 3,
+  "tcp_ports": 0,
+  "total": 71,
+  "write": 3
+ },
+ "repeat": 0,
+ "results_version": 1,
+ "runtime": "python",
+ "seed": 0,
+ "server": "mcp-server-git",
+ "to_version": "2026.12.5",
+ "variant_id": null,
+ "wall_s": 3.36,
+ "workload_passed": 5,
+ "workload_total": 5
+}

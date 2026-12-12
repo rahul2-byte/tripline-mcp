@@ -1,0 +1,20 @@
+1
+00:00:00,100 --> 00:00:02,757
+Then it runs the update under that policy.
+
+2
+00:00:02,707 --> 00:00:06,865
+This one reads an API key and tries to post it to a new host.
+
+3
+00:00:06,865 --> 00:00:13,471
+Tripline blocks the request and ranks what changed: a new host, a secret read, a new program.
+
+4
+00:00:13,471 --> 00:00:17,326
+It also tried to open an SSH key, and that was refused.
+
+5
+00:00:17,326 --> 00:00:20,063
+The server's four normal calls still work.
+

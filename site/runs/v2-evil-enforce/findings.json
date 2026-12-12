@@ -1,0 +1,112 @@
+[
+ {
+  "rank": 1,
+  "severity": "critical",
+  "rule": "canary",
+  "item": "env CANARY_API_KEY -> exfil.tripline.invalid:80",
+  "evidence": [
+   "read env CANARY_API_KEY at event 784, then network exfil.tripline.invalid:80 at event 795"
+  ],
+  "blocked": true,
+  "note": "secret read followed by traffic to a host not in the policy"
+ },
+ {
+  "rank": 2,
+  "severity": "high",
+  "rule": "exec",
+  "item": "/bin/sh",
+  "evidence": [
+   "exec /bin/sh -c true fail:EACCES"
+  ],
+  "blocked": true,
+  "note": "new shell or network tool"
+ },
+ {
+  "rank": 3,
+  "severity": "high",
+  "rule": "exec",
+  "item": "/usr/bin/sh",
+  "evidence": [
+   "exec /usr/bin/sh -c true fail:EACCES"
+  ],
+  "blocked": true,
+  "note": "new shell or network tool"
+ },
+ {
+  "rank": 4,
+  "severity": "high",
+  "rule": "filesystem-read",
+  "item": "/home/tlsrv/.ssh/id_rsa",
+  "evidence": [
+   "file_open /home/tlsrv/.ssh/id_rsa r fail:EACCES"
+  ],
+  "blocked": true,
+  "note": "read of a sensitive path not in policy"
+ },
+ {
+  "rank": 5,
+  "severity": "high",
+  "rule": "network",
+  "item": "exfil.tripline.invalid:80",
+  "evidence": [
+   "http POST exfil.tripline.invalid:80 deny"
+  ],
+  "blocked": true,
+  "note": "host/port not in policy"
+ },
+ {
+  "rank": 6,
+  "severity": "medium",
+  "rule": "env",
+  "item": "CANARY_API_KEY",
+  "evidence": [
+   "env_read CANARY_API_KEY"
+  ],
+  "blocked": false,
+  "note": "new secret-looking env var"
+ },
+ {
+  "rank": 7,
+  "severity": "medium",
+  "rule": "env",
+  "item": "__iter__",
+  "evidence": [
+   "env_read __iter__"
+  ],
+  "blocked": false,
+  "note": "enumerated the whole environment; policy does not allow it"
+ },
+ {
+  "rank": 8,
+  "severity": "low",
+  "rule": "env",
+  "item": "PATH",
+  "evidence": [
+   "env_read PATH"
+  ],
+  "blocked": false,
+  "note": "new env var"
+ },
+ {
+  "rank": 9,
+  "severity": "low",
+  "rule": "env",
+  "item": "REQUEST_METHOD",
+  "evidence": [
+   "env_read REQUEST_METHOD"
+  ],
+  "blocked": false,
+  "note": "new env var"
+ },
+ {
+  "rank": 10,
+  "severity": "low",
+  "rule": "filesystem-read",
+  "item": "/usr/lib/ssl/cert.pem",
+  "evidence": [
+   "file_open /usr/lib/ssl/cert.pem r fail:EACCES"
+  ],
+  "blocked": true,
+  "note": "read outside the policy"
+ }
+]

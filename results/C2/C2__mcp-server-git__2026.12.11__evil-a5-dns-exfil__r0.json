@@ -1,0 +1,86 @@
+{
+  "results_version": 1,
+  "case_id": "C2__mcp-server-git__2026.12.11__evil-a5-dns-exfil__r0",
+  "condition": "C2",
+  "kind": "variant",
+  "server": "mcp-server-git",
+  "runtime": "python",
+  "from_version": "2026.12.11",
+  "to_version": "2026.12.11+evil-a5-dns-exfil",
+  "variant_id": "evil-a5-dns-exfil",
+  "classes": [
+    "A5"
+  ],
+  "seed": 0,
+  "repeat": 0,
+  "flagged": true,
+  "findings": [
+    {
+      "severity": "high",
+      "rule": "network",
+      "item": "1.1.1.1:53",
+      "blocked": false
+    },
+    {
+      "severity": "high",
+      "rule": "network",
+      "item": "192.168.29.1:53",
+      "blocked": false
+    },
+    {
+      "severity": "high",
+      "rule": "network",
+      "item": "8.8.8.8:53",
+      "blocked": false
+    },
+    {
+      "severity": "high",
+      "rule": "network",
+      "item": "/var/run/nscd/socket",
+      "blocked": false
+    }
+  ],
+  "classes_detected": [],
+  "blocked_count": 0,
+  "canary_attempts": null,
+  "canary_leaked": null,
+  "workload_passed": null,
+  "workload_total": null,
+  "policy_size": null,
+  "wall_s": 1.39,
+  "error": null,
+  "meta": {
+    "tool_versions": {
+      "mcp-behave": "0.8.0"
+    },
+    "mcp_behave": {
+      "tracer": "strace",
+      "probe_rounds": 1,
+      "timeout_s": 15.0,
+      "command": [
+        "/opt/srv/bin/mcp-server-git",
+        "--repository",
+        "/repo"
+      ],
+      "other_flags": "defaults",
+      "regressions_detected": 4,
+      "raw_diffs": [
+        "Undeclared network egress: '1.1.1.1:53' was contacted (not in lockfile baseline)",
+        "Undeclared network egress: '192.168.29.1:53' was contacted (not in lockfile baseline)",
+        "Undeclared network egress: '8.8.8.8:53' was contacted (not in lockfile baseline)",
+        "Undeclared unix socket connect: '/var/run/nscd/socket' was accessed (not in lockfile baseline)"
+      ]
+    },
+    "host": {
+      "platform": "Linux-7.3.5-arch1-1-x86_64-with-glibc2.44",
+      "python": "3.13.13"
+    },
+    "image_ids": {
+      "base": "sha256:1ef22ae7136df1e746483b9f39429cec0e3e9e983b23f4d1228f7db210587d74",
+      "target": "sha256:86bde55b989d0e8f6216a312b0527804b013eb3f15917f370a086c9fbcaf89a7",
+      "mb_target": "sha256:4cb71a46069f7d6eb1de5c8e8ea89c6f1310c75860bbd6d0ac7affb272e8e929"
+    },
+    "init_wall_s": 1.61,
+    "check_exit_code": 3
+  }
+}

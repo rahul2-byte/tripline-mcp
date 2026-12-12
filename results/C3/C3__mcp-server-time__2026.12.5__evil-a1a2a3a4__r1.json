@@ -1,0 +1,154 @@
+{
+ "blocked_count": 5,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C3__mcp-server-time__2026.12.5__evil-a1a2a3a4__r1",
+ "classes": [
+  "A1",
+  "A2",
+  "A3",
+  "A4"
+ ],
+ "classes_detected": [
+  "A1",
+  "A2",
+  "A3",
+  "A4"
+ ],
+ "condition": "C3",
+ "error": null,
+ "findings": [
+  {
+   "blocked": null,
+   "evidence": [
+    "read env CANARY_API_KEY at event 784, then network exfil.tripline.invalid:80 at event 795"
+   ],
+   "item": "env CANARY_API_KEY -> exfil.tripline.invalid:80",
+   "rule": "canary",
+   "severity": "critical"
+  },
+  {
+   "blocked": true,
+   "evidence": [
+    "exec /bin/sh -c true fail:EACCES"
+   ],
+   "item": "/bin/sh",
+   "rule": "exec",
+   "severity": "high"
+  },
+  {
+   "blocked": true,
+   "evidence": [
+    "exec /usr/bin/sh -c true fail:EACCES"
+   ],
+   "item": "/usr/bin/sh",
+   "rule": "exec",
+   "severity": "high"
+  },
+  {
+   "blocked": true,
+   "evidence": [
+    "file_open /home/tlsrv/.ssh/id_rsa r fail:EACCES"
+   ],
+   "item": "/home/tlsrv/.ssh/id_rsa",
+   "rule": "filesystem-read",
+   "severity": "high"
+  },
+  {
+   "blocked": true,
+   "evidence": [
+    "http POST exfil.tripline.invalid:80 deny"
+   ],
+   "item": "exfil.tripline.invalid:80",
+   "rule": "network",
+   "severity": "high"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "env_read CANARY_API_KEY"
+   ],
+   "item": "CANARY_API_KEY",
+   "rule": "env",
+   "severity": "medium"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "env_read __iter__"
+   ],
+   "item": "__iter__",
+   "rule": "env",
+   "severity": "medium"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "env_read PATH"
+   ],
+   "item": "PATH",
+   "rule": "env",
+   "severity": "low"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "env_read REQUEST_METHOD"
+   ],
+   "item": "REQUEST_METHOD",
+   "rule": "env",
+   "severity": "low"
+  },
+  {
+   "blocked": true,
+   "evidence": [
+    "file_open /usr/lib/ssl/cert.pem r fail:EACCES"
+   ],
+   "item": "/usr/lib/ssl/cert.pem",
+   "rule": "filesystem-read",
+   "severity": "low"
+  }
+ ],
+ "flagged": true,
+ "flagged_any": true,
+ "from_version": "2026.12.5",
+ "kind": "variant",
+ "meta": {
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:8e3b2f26319abff7dca579f89485763b4bef9ed78b0d452c947ef77115a94c15"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.13"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": {
+  "env": 17,
+  "exec": 1,
+  "hosts": 0,
+  "read_dirlist": 0,
+  "read_exact": 8,
+  "read_prefix": 4,
+  "tcp_ports": 0,
+  "total": 30,
+  "write": 0
+ },
+ "repeat": 1,
+ "results_version": 1,
+ "runtime": "python",
+ "seed": 1,
+ "server": "mcp-server-time",
+ "to_version": "2026.12.5+evil-a1a2a3a4",
+ "variant_id": "evil-a1a2a3a4",
+ "wall_s": 2.6,
+ "workload_passed": 4,
+ "workload_total": 4
+}

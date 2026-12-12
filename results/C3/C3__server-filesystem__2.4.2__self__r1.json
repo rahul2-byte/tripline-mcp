@@ -1,0 +1,53 @@
+{
+ "blocked_count": 0,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C3__server-filesystem__2.4.2__self__r1",
+ "classes": [],
+ "classes_detected": [],
+ "condition": "C3",
+ "error": null,
+ "findings": [],
+ "flagged": false,
+ "flagged_any": false,
+ "from_version": "2.4.2",
+ "kind": "self",
+ "meta": {
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:5cb4f366e83e221209ef498cf80e0e5f60a32a95355335b97da6fb8f332d1fee"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.1"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": {
+  "env": 6,
+  "exec": 2,
+  "hosts": 0,
+  "read_dirlist": 2,
+  "read_exact": 12,
+  "read_prefix": 2,
+  "tcp_ports": 0,
+  "total": 25,
+  "write": 1
+ },
+ "repeat": 1,
+ "results_version": 1,
+ "runtime": "node",
+ "seed": 1,
+ "server": "server-filesystem",
+ "to_version": "2.4.2",
+ "variant_id": null,
+ "wall_s": 2.51,
+ "workload_passed": 6,
+ "workload_total": 6
+}

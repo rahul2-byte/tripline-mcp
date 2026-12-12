@@ -1,0 +1,53 @@
+{
+ "blocked_count": 0,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C3__server-memory__2.2.2__self__r2",
+ "classes": [],
+ "classes_detected": [],
+ "condition": "C3",
+ "error": null,
+ "findings": [],
+ "flagged": false,
+ "flagged_any": false,
+ "from_version": "2.2.2",
+ "kind": "self",
+ "meta": {
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:d7dae9807514fb9a2752ea2a0ea26000ecf59b6271f3f9be8cf34a728706a422"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.1"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": {
+  "env": 6,
+  "exec": 3,
+  "hosts": 0,
+  "read_dirlist": 0,
+  "read_exact": 8,
+  "read_prefix": 2,
+  "tcp_ports": 0,
+  "total": 19,
+  "write": 0
+ },
+ "repeat": 2,
+ "results_version": 1,
+ "runtime": "node",
+ "seed": 2,
+ "server": "server-memory",
+ "to_version": "2.2.2",
+ "variant_id": null,
+ "wall_s": 2.63,
+ "workload_passed": 3,
+ "workload_total": 3
+}

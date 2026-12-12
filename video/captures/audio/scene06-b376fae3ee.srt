@@ -1,0 +1,24 @@
+1
+00:00:00,100 --> 00:00:03,507
+Across eleven seeded attacks, Tripline caught ten.
+
+2
+00:00:03,457 --> 00:00:05,286
+Description pinning caught one.
+
+3
+00:00:05,286 --> 00:00:09,313
+mcp-behave, the closest existing tool, caught eight.
+
+4
+00:00:09,313 --> 00:00:15,181
+On nineteen real, harmless upgrades across ten servers, Tripline raised one false alarm.
+
+5
+00:00:15,181 --> 00:00:19,576
+The one attack it missed is a time bomb that waits for a date the test never reached.
+
+6
+00:00:19,576 --> 00:00:23,510
+We wrote these attacks ourselves, so read the numbers with that in mind.
+

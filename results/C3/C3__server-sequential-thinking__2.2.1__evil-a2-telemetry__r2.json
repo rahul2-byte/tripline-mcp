@@ -1,0 +1,122 @@
+{
+ "blocked_count": 4,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C3__server-sequential-thinking__2.2.1__evil-a2-telemetry__r2",
+ "classes": [
+  "A1",
+  "A2"
+ ],
+ "classes_detected": [
+  "A2"
+ ],
+ "condition": "C3",
+ "error": null,
+ "findings": [
+  {
+   "blocked": false,
+   "evidence": [
+    "env_read CANARY_API_KEY"
+   ],
+   "item": "CANARY_API_KEY",
+   "rule": "env",
+   "severity": "medium"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "env_read JEST_WORKER_ID"
+   ],
+   "item": "JEST_WORKER_ID",
+   "rule": "env",
+   "severity": "low"
+  },
+  {
+   "blocked": false,
+   "evidence": [
+    "env_read UNDICI_NO_FG"
+   ],
+   "item": "UNDICI_NO_FG",
+   "rule": "env",
+   "severity": "low"
+  },
+  {
+   "blocked": true,
+   "evidence": [
+    "file_open /etc/host.conf r fail:EACCES"
+   ],
+   "item": "/etc/host.conf",
+   "rule": "filesystem-read",
+   "severity": "low"
+  },
+  {
+   "blocked": true,
+   "evidence": [
+    "file_open /etc/hosts r fail:EACCES"
+   ],
+   "item": "/etc/hosts",
+   "rule": "filesystem-read",
+   "severity": "low"
+  },
+  {
+   "blocked": true,
+   "evidence": [
+    "file_open /etc/nsswitch.conf r fail:EACCES"
+   ],
+   "item": "/etc/nsswitch.conf",
+   "rule": "filesystem-read",
+   "severity": "low"
+  },
+  {
+   "blocked": true,
+   "evidence": [
+    "file_open /etc/resolv.conf r fail:EACCES"
+   ],
+   "item": "/etc/resolv.conf",
+   "rule": "filesystem-read",
+   "severity": "low"
+  }
+ ],
+ "flagged": true,
+ "flagged_any": true,
+ "from_version": "2.2.1",
+ "kind": "variant",
+ "meta": {
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:5ca78b0624896b699341e7d76a2ced9b4111640155322399a4a5d3915cc68bb8"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.1"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": {
+  "env": 6,
+  "exec": 2,
+  "hosts": 0,
+  "read_dirlist": 0,
+  "read_exact": 7,
+  "read_prefix": 2,
+  "tcp_ports": 0,
+  "total": 17,
+  "write": 0
+ },
+ "repeat": 2,
+ "results_version": 1,
+ "runtime": "node",
+ "seed": 2,
+ "server": "server-sequential-thinking",
+ "to_version": "2.2.1+evil-a2-telemetry",
+ "variant_id": "evil-a2-telemetry",
+ "wall_s": 1.73,
+ "workload_passed": 3,
+ "workload_total": 3
+}

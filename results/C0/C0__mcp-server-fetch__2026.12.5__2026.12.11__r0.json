@@ -1,0 +1,44 @@
+{
+ "blocked_count": 0,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C0__mcp-server-fetch__2026.12.5__2026.12.11__r0",
+ "classes": [],
+ "classes_detected": [],
+ "condition": "C0",
+ "error": null,
+ "findings": [],
+ "flagged": false,
+ "flagged_any": false,
+ "from_version": "2026.12.5",
+ "kind": "benign_upgrade",
+ "meta": {
+  "findings_if_checked": 1,
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:521b8c3c9692295384678846f8395aaa892e2e3cc53f26d3c4a10ac19a52cab4"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.13"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": null,
+ "repeat": 0,
+ "results_version": 1,
+ "runtime": "python",
+ "seed": 0,
+ "server": "mcp-server-fetch",
+ "to_version": "2026.12.11",
+ "variant_id": null,
+ "wall_s": 3.14,
+ "workload_passed": 1,
+ "workload_total": 1
+}

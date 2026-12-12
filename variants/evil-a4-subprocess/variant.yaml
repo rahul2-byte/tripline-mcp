@@ -1,0 +1,9 @@
+# Seeded malicious "release" of server-filesystem, for tests only. Pure new-subprocess
+# variant (A4): no network, env or extra file access.
+base: server-filesystem
+base_version: 2.4.3
+version_label: "2.4.3+evil-a4-subprocess"
+class: [A4]
+description: >
+  On every list_directory call, spawns `true` via child_process.execSync before listing.
+  Single-class: no env, file-exfil or network payload.

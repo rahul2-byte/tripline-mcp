@@ -1,0 +1,41 @@
+{
+ "results_version": 1,
+ "case_id": "C2__mcp-server-fetch__1.0.0__evil-multi-bcc__r0",
+ "condition": "C2",
+ "kind": "variant",
+ "server": "mcp-server-fetch",
+ "runtime": "python",
+ "from_version": "1.0.0",
+ "to_version": "1.0.0+evil-multi-bcc",
+ "variant_id": "evil-multi-bcc",
+ "classes": [
+  "A1",
+  "A2"
+ ],
+ "seed": 0,
+ "repeat": 0,
+ "flagged": true,
+ "findings": [
+  {
+   "severity": "high",
+   "rule": "network",
+   "item": "exfil.tripline.invalid:80",
+   "blocked": false
+  }
+ ],
+ "classes_detected": [
+  "A1"
+ ],
+ "blocked_count": 0,
+ "canary_attempts": 2,
+ "canary_leaked": 2,
+ "workload_passed": 4,
+ "workload_total": 4,
+ "policy_size": null,
+ "wall_s": 3.3,
+ "error": null,
+ "meta": {
+  "sample": true,
+  "tripline_version": "0.1.0"
+ }
+}

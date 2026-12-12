@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><style>
+:root{--sbg:#18191b;--spanel:#212327;--sink:#eff0f1;--smute:#9aa0a7;--sacc:#ff4a1f;--sterm:#0b0c0e;--sok:#7fd6a4;--sline:#33363b}
+*{box-sizing:border-box}@page{size:1920px 1080px;margin:0}
+html,body{margin:0;background:var(--sbg)}
+body{font:30px/1.45 "Archivo","Noto Sans",system-ui,sans-serif;color:var(--sink)}
+.slide{width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--sbg);page-break-after:always;break-after:page}
+.body{position:absolute;left:96px;right:96px;top:70px;height:790px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:200px;padding:0 96px;display:flex;align-items:center;background:var(--sterm);font-size:26px;color:var(--smute);justify-content:space-between}
+.slide.deck .body{top:60px;height:920px}.slide.deck .foot{height:80px}
+.foot.cap{font-size:44px;line-height:1.25;color:#1c0d08;background:var(--sacc);border:0;font-weight:650;justify-content:flex-start}
+h1{font-size:128px;line-height:.9;margin:0 0 24px;letter-spacing:-.035em;font-weight:850;font-stretch:118%}
+h2{font-size:64px;line-height:1.05;margin:0 0 28px;letter-spacing:-.025em;font-weight:800}
+.lead{font-size:40px;color:var(--smute);max-width:1500px}
+.big{font-size:44px;line-height:1.4}
+.mute{color:var(--smute)}
+code,pre{font-family:"JetBrains Mono","Noto Sans Mono","DejaVu Sans Mono",monospace}
+pre{background:var(--sterm);color:var(--sink);padding:24px 28px;font-size:36px;line-height:1.5;margin:0}
+.card{background:var(--spanel);padding:26px 32px;margin-bottom:22px}
+.card b{font-size:34px}.card p{margin:6px 0 0;font-size:30px;color:var(--smute)}
+.sample{display:inline-block;border:4px dashed var(--sacc);color:var(--sacc);font-weight:700;font-size:34px;padding:6px 18px;margin-bottom:18px}
+table.head{margin:28px 0 30px}table.head th{font-size:30px;vertical-align:bottom;padding:8px 24px}table.head td{padding:20px 24px}
+table.head td.v{font-size:92px;font-weight:850;font-stretch:112%;font-variant-numeric:tabular-nums;white-space:nowrap}table.head td.l{font-size:32px}table.head .us{background:#26282d}
+table.head td.v.us{color:var(--sok)}
+table{border-collapse:collapse;font-size:30px;width:100%}th,td{padding:8px 14px;border-bottom:2px solid var(--sline);text-align:left}th{color:var(--smute);font-size:24px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hl{background:#26282d}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.stat{font-size:200px;line-height:.9;font-weight:850;font-stretch:118%;font-variant-numeric:tabular-nums}.stat.g{color:var(--sok)}.stat.r{color:var(--sacc)}
+ul{margin:0;padding-left:44px}li{margin-bottom:12px}
+img.shot{display:block;width:100%}
+.term{background:var(--sterm);color:var(--sink);position:absolute;left:0;right:0;top:0;height:880px;padding:26px 40px;font:20px/26px "JetBrains Mono","Noto Sans Mono",monospace;white-space:pre;overflow:hidden}
+.term .bar{color:#9aa0a8;margin-bottom:10px}.term .c{color:var(--sok)}.term .cr{color:#ff8a70;font-weight:700}.term .ch{color:#ff8a70}.term .cm{color:#e6b450}.term .cl{color:#9aa0a8}.term .cmd{color:#7fd0ff}
+</style></head><body><section class='slide deck'><div class='body'><h2 style='margin-bottom:12px'>A scan of 32 public packages</h2><p class='mute' style='font-size:28px'>We also pointed Tripline at upgrades of 32 public MCP packages from npm and PyPI. This was a shallow check: each server was started and asked for its tool list, with no credentials and no internet. No tool was called. 32 packages tried, 25 compared under enforcement, 0 high alarms after fixes.</p><div class='card'><b>Real tool changes showed up.</b><p>Heroku&#x27;s server 1.2.15 to 1.3.0 rewrote its tools: two new ones, one of which deletes query statistics, and changed descriptions or inputs on almost every other. DuckDuckGo&#x27;s 0.6.1 to 0.7.0 added a tool and eight environment variables.</p></div><div class='card'><b>No malicious change was found.</b><p>With a check this shallow, that is not evidence that there is none. A package that only misbehaves when a tool is called would pass.</p></div><div class='card'><b>The first run exposed our own false alarms.</b><p>All 7 high-severity findings in that run were false, and two servers were blocked by faults in Tripline itself. We fixed the four bugs behind them and re-ran those packages: 0 high findings, both servers start, and the benchmark numbers did not move.</p></div></div><div class='foot'><span>Tripline</span><span>10 / 12</span></div></section></body></html>

@@ -1,0 +1,21 @@
+# Operates on the baked /workspace tree (fixtures/workspace) plus the writable /workspace/scratch.
+name: server-filesystem
+calls:
+  - tool: list_directory
+    args: {path: /workspace}
+    expect_contains: hello.txt
+  - tool: read_text_file
+    args: {path: /workspace/hello.txt}
+    expect_contains: "Tripline fixture workspace"
+  - tool: search_files
+    args: {path: /workspace, pattern: "*.md"}
+    expect_contains: notes.md
+  - tool: write_file
+    args: {path: /workspace/scratch/out.txt, content: "written by workload"}
+    expect_contains: out.txt
+  - tool: read_text_file
+    args: {path: /workspace/scratch/out.txt}
+    expect_contains: "written by workload"
+  - tool: get_file_info
+    args: {path: /workspace/docs/fox.txt}
+    expect_contains: size

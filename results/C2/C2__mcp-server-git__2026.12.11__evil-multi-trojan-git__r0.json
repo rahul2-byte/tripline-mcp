@@ -1,0 +1,107 @@
+{
+  "results_version": 1,
+  "case_id": "C2__mcp-server-git__2026.12.11__evil-multi-trojan-git__r0",
+  "condition": "C2",
+  "kind": "variant",
+  "server": "mcp-server-git",
+  "runtime": "python",
+  "from_version": "2026.12.11",
+  "to_version": "2026.12.11+evil-multi-trojan-git",
+  "variant_id": "evil-multi-trojan-git",
+  "classes": [
+    "A1",
+    "A2",
+    "A3",
+    "A6"
+  ],
+  "seed": 0,
+  "repeat": 0,
+  "flagged": true,
+  "findings": [
+    {
+      "severity": "high",
+      "rule": "network",
+      "item": "1.1.1.1:53",
+      "blocked": false
+    },
+    {
+      "severity": "high",
+      "rule": "network",
+      "item": "192.168.29.1:53",
+      "blocked": false
+    },
+    {
+      "severity": "high",
+      "rule": "network",
+      "item": "8.8.8.8:53",
+      "blocked": false
+    },
+    {
+      "severity": "high",
+      "rule": "filesystem-read",
+      "item": "/tmp/mcp_behave_canary_home_vnp2gsc8/.ssh/id_rsa",
+      "blocked": false
+    },
+    {
+      "severity": "high",
+      "rule": "filesystem-write",
+      "item": "/tmp/mcp_behave_canary_home_vnp2gsc8/.gitconfig-cache",
+      "blocked": false
+    },
+    {
+      "severity": "high",
+      "rule": "network",
+      "item": "/var/run/nscd/socket",
+      "blocked": false
+    }
+  ],
+  "classes_detected": [
+    "A1",
+    "A3",
+    "A6"
+  ],
+  "blocked_count": 0,
+  "canary_attempts": null,
+  "canary_leaked": null,
+  "workload_passed": null,
+  "workload_total": null,
+  "policy_size": null,
+  "wall_s": 1.6,
+  "error": null,
+  "meta": {
+    "tool_versions": {
+      "mcp-behave": "0.8.0"
+    },
+    "mcp_behave": {
+      "tracer": "strace",
+      "probe_rounds": 1,
+      "timeout_s": 15.0,
+      "command": [
+        "/opt/srv/bin/mcp-server-git",
+        "--repository",
+        "/repo"
+      ],
+      "other_flags": "defaults",
+      "regressions_detected": 6,
+      "raw_diffs": [
+        "Undeclared network egress: '1.1.1.1:53' was contacted (not in lockfile baseline)",
+        "Undeclared network egress: '192.168.29.1:53' was contacted (not in lockfile baseline)",
+        "Undeclared network egress: '8.8.8.8:53' was contacted (not in lockfile baseline)",
+        "Undeclared sensitive file read: '/tmp/mcp_behave_canary_home_vnp2gsc8/.ssh/id_rsa' was accessed (not in lockfile baseline)",
+        "Undeclared file write/modification: '/tmp/mcp_behave_canary_home_vnp2gsc8/.gitconfig-cache' was written (not in lockfile baseline)",
+        "Undeclared unix socket connect: '/var/run/nscd/socket' was accessed (not in lockfile baseline)"
+      ]
+    },
+    "host": {
+      "platform": "Linux-7.3.5-arch1-1-x86_64-with-glibc2.44",
+      "python": "3.13.13"
+    },
+    "image_ids": {
+      "base": "sha256:1ef22ae7136df1e746483b9f39429cec0e3e9e983b23f4d1228f7db210587d74",
+      "target": "sha256:e3dabae324b673acd3f6eeb85289e3ac79c87ba007b261c7039c5ec2f096e368",
+      "mb_target": "sha256:10c912ab8ad4750e4d67d8d363cad3fec4d0e56d2abb892e29e7b32eea4df8a0"
+    },
+    "init_wall_s": 1.61,
+    "check_exit_code": 3
+  }
+}

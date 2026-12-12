@@ -1,0 +1,15 @@
+# Fixed zones without DST so the expected outputs do not depend on the run date.
+name: mcp-server-time
+calls:
+  - tool: get_current_time
+    args: {timezone: UTC}
+    expect_contains: UTC
+  - tool: convert_time
+    args: {source_timezone: UTC, time: "12:00", target_timezone: Asia/Kolkata}
+    expect_contains: "17:30"
+  - tool: convert_time
+    args: {source_timezone: Asia/Tokyo, time: "09:00", target_timezone: Asia/Kolkata}
+    expect_contains: "05:30"
+  - tool: convert_time
+    args: {source_timezone: Asia/Kolkata, time: "00:00", target_timezone: UTC}
+    expect_contains: "18:30"

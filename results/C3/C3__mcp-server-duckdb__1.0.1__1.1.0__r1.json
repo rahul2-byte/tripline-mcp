@@ -1,0 +1,53 @@
+{
+ "blocked_count": 0,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C3__mcp-server-duckdb__1.0.1__1.1.0__r1",
+ "classes": [],
+ "classes_detected": [],
+ "condition": "C3",
+ "error": null,
+ "findings": [],
+ "flagged": false,
+ "flagged_any": false,
+ "from_version": "1.0.1",
+ "kind": "benign_upgrade",
+ "meta": {
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:e1048fae0b13e25cd688ec306265ff58d017b4f18af3a23e61769edd578d098e"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.13"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": {
+  "env": 13,
+  "exec": 1,
+  "hosts": 0,
+  "read_dirlist": 0,
+  "read_exact": 11,
+  "read_prefix": 3,
+  "tcp_ports": 0,
+  "total": 30,
+  "write": 2
+ },
+ "repeat": 1,
+ "results_version": 1,
+ "runtime": "python",
+ "seed": 1,
+ "server": "mcp-server-duckdb",
+ "to_version": "1.1.0",
+ "variant_id": null,
+ "wall_s": 2.27,
+ "workload_passed": 3,
+ "workload_total": 3
+}

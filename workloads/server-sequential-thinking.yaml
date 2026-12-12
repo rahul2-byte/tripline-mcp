@@ -1,0 +1,11 @@
+name: server-sequential-thinking
+calls:
+  - tool: sequentialthinking
+    args: {thought: "Break the problem into parts", thoughtNumber: 1, totalThoughts: 3, nextThoughtNeeded: true}
+    expect_contains: '"thoughtNumber": 1'
+  - tool: sequentialthinking
+    args: {thought: "Solve each part", thoughtNumber: 2, totalThoughts: 3, nextThoughtNeeded: true}
+    expect_contains: '"thoughtNumber": 2'
+  - tool: sequentialthinking
+    args: {thought: "Combine the answers", thoughtNumber: 3, totalThoughts: 3, nextThoughtNeeded: false}
+    expect_contains: '"thoughtNumber": 3'

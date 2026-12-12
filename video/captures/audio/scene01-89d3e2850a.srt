@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:07,613
+In September 2025, an MCP server called postmark-mcp shipped version 1.0.16.
+
+2
+00:00:07,563 --> 00:00:09,602
+Fifteen versions had been fine.
+
+3
+00:00:09,602 --> 00:00:14,694
+This one added a single line that copied every email your agent sent to a stranger.
+
+4
+00:00:14,694 --> 00:00:16,563
+Nobody's tools noticed.
+

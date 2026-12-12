@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:05,810
+We pointed it at 32 of the most-used public MCP servers and their latest updates.
+
+2
+00:00:05,760 --> 00:00:07,326
+Twelve came back clean.
+
+3
+00:00:07,326 --> 00:00:12,286
+Thirteen had changes worth a look, like Heroku rewriting nearly every tool.
+
+4
+00:00:12,286 --> 00:00:13,865
+None looked malicious.
+

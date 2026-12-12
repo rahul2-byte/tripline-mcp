@@ -1,0 +1,11 @@
+name: mcp-server-calculator
+calls:
+  - tool: calculate
+    args: {expression: "2 + 3 * 4"}
+    expect_contains: "14"
+  - tool: calculate
+    args: {expression: "sqrt(144)"}
+    expect_contains: "12"
+  - tool: calculate
+    args: {expression: "10 / 4"}
+    expect_contains: "2.5"

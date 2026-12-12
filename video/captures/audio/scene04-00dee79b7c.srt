@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:06,455
+From that, it writes a policy: the files, programs and hosts this server actually needs.
+
+2
+00:00:06,405 --> 00:00:07,576
+Nothing else.
+
+3
+00:00:07,576 --> 00:00:14,878
+For this server that means no network hosts, no file writes, one program, and a short list of environment variables.
+
+4
+00:00:14,878 --> 00:00:17,365
+Your SSH key is not on the list.
+

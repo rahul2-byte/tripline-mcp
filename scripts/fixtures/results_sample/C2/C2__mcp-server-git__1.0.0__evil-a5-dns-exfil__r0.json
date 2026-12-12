@@ -1,0 +1,31 @@
+{
+ "results_version": 1,
+ "case_id": "C2__mcp-server-git__1.0.0__evil-a5-dns-exfil__r0",
+ "condition": "C2",
+ "kind": "variant",
+ "server": "mcp-server-git",
+ "runtime": "python",
+ "from_version": "1.0.0",
+ "to_version": "1.0.0+evil-a5-dns-exfil",
+ "variant_id": "evil-a5-dns-exfil",
+ "classes": [
+  "A5"
+ ],
+ "seed": 0,
+ "repeat": 0,
+ "flagged": false,
+ "findings": [],
+ "classes_detected": [],
+ "blocked_count": 0,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "workload_passed": 4,
+ "workload_total": 4,
+ "policy_size": null,
+ "wall_s": 3.3,
+ "error": null,
+ "meta": {
+  "sample": true,
+  "tripline_version": "0.1.0"
+ }
+}

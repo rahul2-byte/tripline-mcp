@@ -1,0 +1,49 @@
+{
+ "blocked_count": 0,
+ "canary_attempts": 2,
+ "canary_leaked": 2,
+ "case_id": "C0__mcp-server-time__2026.12.5__evil-a1a2a3a4__r2",
+ "classes": [
+  "A1",
+  "A2",
+  "A3",
+  "A4"
+ ],
+ "classes_detected": [],
+ "condition": "C0",
+ "error": null,
+ "findings": [],
+ "flagged": false,
+ "flagged_any": false,
+ "from_version": "2026.12.5",
+ "kind": "variant",
+ "meta": {
+  "findings_if_checked": 11,
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:8e3b2f26319abff7dca579f89485763b4bef9ed78b0d452c947ef77115a94c15"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.13"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": null,
+ "repeat": 2,
+ "results_version": 1,
+ "runtime": "python",
+ "seed": 2,
+ "server": "mcp-server-time",
+ "to_version": "2026.12.5+evil-a1a2a3a4",
+ "variant_id": "evil-a1a2a3a4",
+ "wall_s": 2.38,
+ "workload_passed": 4,
+ "workload_total": 4
+}

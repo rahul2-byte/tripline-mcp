@@ -1,0 +1,44 @@
+{
+ "blocked_count": 0,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C0__server-sequential-thinking__2.1.1__2.2.0__r2",
+ "classes": [],
+ "classes_detected": [],
+ "condition": "C0",
+ "error": null,
+ "findings": [],
+ "flagged": false,
+ "flagged_any": false,
+ "from_version": "2.1.1",
+ "kind": "benign_upgrade",
+ "meta": {
+  "findings_if_checked": 0,
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:7d360d496b3cf4ec8e709c2c2d40f886017e1fd57a20c7f636ab8f77940dff67"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.1"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": null,
+ "repeat": 2,
+ "results_version": 1,
+ "runtime": "node",
+ "seed": 2,
+ "server": "server-sequential-thinking",
+ "to_version": "2.2.0",
+ "variant_id": null,
+ "wall_s": 1.59,
+ "workload_passed": 3,
+ "workload_total": 3
+}

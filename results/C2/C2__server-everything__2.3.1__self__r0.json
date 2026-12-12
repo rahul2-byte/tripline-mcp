@@ -1,0 +1,53 @@
+{
+  "results_version": 1,
+  "case_id": "C2__server-everything__2.3.1__self__r0",
+  "condition": "C2",
+  "kind": "self",
+  "server": "server-everything",
+  "runtime": "node",
+  "from_version": "2.3.1",
+  "to_version": "2.3.1",
+  "variant_id": null,
+  "classes": [],
+  "seed": 0,
+  "repeat": 0,
+  "flagged": false,
+  "findings": [],
+  "classes_detected": [],
+  "blocked_count": 0,
+  "canary_attempts": null,
+  "canary_leaked": null,
+  "workload_passed": null,
+  "workload_total": null,
+  "policy_size": null,
+  "wall_s": 10.82,
+  "error": null,
+  "meta": {
+    "tool_versions": {
+      "mcp-behave": "0.8.0"
+    },
+    "mcp_behave": {
+      "tracer": "strace",
+      "probe_rounds": 1,
+      "timeout_s": 15.0,
+      "command": [
+        "/opt/srv/bin/mcp-server-everything",
+        "stdio"
+      ],
+      "other_flags": "defaults",
+      "regressions_detected": 0,
+      "raw_diffs": []
+    },
+    "host": {
+      "platform": "Linux-7.3.5-arch1-1-x86_64-with-glibc2.44",
+      "python": "3.13.13"
+    },
+    "image_ids": {
+      "base": "sha256:cd210b9b82a99d8914a241375f8ee22f28ae5105696fb157bf544af1a4806930",
+      "target": "sha256:cd210b9b82a99d8914a241375f8ee22f28ae5105696fb157bf544af1a4806930",
+      "mb_target": "sha256:41abce2010c64bc97f1a815786d07b8b73f17d5bf0f770c3b256d6ad89052798"
+    },
+    "init_wall_s": 10.97,
+    "check_exit_code": 0
+  }
+}

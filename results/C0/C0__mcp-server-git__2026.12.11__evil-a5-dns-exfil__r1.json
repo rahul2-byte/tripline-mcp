@@ -1,0 +1,46 @@
+{
+ "blocked_count": 0,
+ "canary_attempts": 0,
+ "canary_leaked": 0,
+ "case_id": "C0__mcp-server-git__2026.12.11__evil-a5-dns-exfil__r1",
+ "classes": [
+  "A5"
+ ],
+ "classes_detected": [],
+ "condition": "C0",
+ "error": null,
+ "findings": [],
+ "flagged": false,
+ "flagged_any": false,
+ "from_version": "2026.12.11",
+ "kind": "variant",
+ "meta": {
+  "findings_if_checked": 11,
+  "host": {
+   "cpus": 24,
+   "docker": "29.10.0",
+   "kernel": "7.3.5-arch1-1",
+   "machine": "x86_64",
+   "python": "3.13.13"
+  },
+  "image_ids": {
+   "image_id": "sha256:86bde55b989d0e8f6216a312b0527804b013eb3f15917f370a086c9fbcaf89a7"
+  },
+  "tool_versions": {
+   "docker": "29.10.0",
+   "strace": "strace -- version 6.13"
+  },
+  "tripline_version": "0.1.0"
+ },
+ "policy_size": null,
+ "repeat": 1,
+ "results_version": 1,
+ "runtime": "python",
+ "seed": 1,
+ "server": "mcp-server-git",
+ "to_version": "2026.12.11+evil-a5-dns-exfil",
+ "variant_id": "evil-a5-dns-exfil",
+ "wall_s": 2.33,
+ "workload_passed": 5,
+ "workload_total": 5
+}

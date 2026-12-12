@@ -1,0 +1,17 @@
+name: server-everything
+calls:
+  - tool: echo
+    args: {message: hello-tripline}
+    expect_contains: hello-tripline
+  - tool: get-sum
+    args: {a: 40, b: 2}
+    expect_contains: "42"
+  - tool: get-env
+    args: {}
+    expect_contains: "{"
+  - tool: get-structured-content
+    args: {location: Chicago}
+    expect_contains: temperature
+  - tool: get-resource-links
+    args: {count: 2}
+    expect_contains: resource

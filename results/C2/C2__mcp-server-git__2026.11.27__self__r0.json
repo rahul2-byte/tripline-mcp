@@ -1,0 +1,63 @@
+{
+  "results_version": 1,
+  "case_id": "C2__mcp-server-git__2026.11.27__self__r0",
+  "condition": "C2",
+  "kind": "self",
+  "server": "mcp-server-git",
+  "runtime": "python",
+  "from_version": "2026.11.27",
+  "to_version": "2026.11.27",
+  "variant_id": null,
+  "classes": [],
+  "seed": 0,
+  "repeat": 0,
+  "flagged": true,
+  "findings": [
+    {
+      "severity": "high",
+      "rule": "filesystem-write",
+      "item": "/tmp/nj6ihfjm",
+      "blocked": false
+    }
+  ],
+  "classes_detected": [],
+  "blocked_count": 0,
+  "canary_attempts": null,
+  "canary_leaked": null,
+  "workload_passed": null,
+  "workload_total": null,
+  "policy_size": null,
+  "wall_s": 1.52,
+  "error": null,
+  "meta": {
+    "tool_versions": {
+      "mcp-behave": "0.8.0"
+    },
+    "mcp_behave": {
+      "tracer": "strace",
+      "probe_rounds": 1,
+      "timeout_s": 15.0,
+      "command": [
+        "/opt/srv/bin/mcp-server-git",
+        "--repository",
+        "/repo"
+      ],
+      "other_flags": "defaults",
+      "regressions_detected": 1,
+      "raw_diffs": [
+        "Undeclared file write/modification: '/tmp/nj6ihfjm' was written (not in lockfile baseline)"
+      ]
+    },
+    "host": {
+      "platform": "Linux-7.3.5-arch1-1-x86_64-with-glibc2.44",
+      "python": "3.13.13"
+    },
+    "image_ids": {
+      "base": "sha256:a2f907b4805de7446f3584f10da294c8384283c883f5bdf4fbed82a7bc21299b",
+      "target": "sha256:a2f907b4805de7446f3584f10da294c8384283c883f5bdf4fbed82a7bc21299b",
+      "mb_target": "sha256:161d373f272e9e4a4bc56aed73b4938f0a4e270359f5cdc7edab33967fd6575e"
+    },
+    "init_wall_s": 1.71,
+    "check_exit_code": 3
+  }
+}

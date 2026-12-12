@@ -1,0 +1,53 @@
+{
+  "results_version": 1,
+  "case_id": "C2__mcp-server-fetch__2026.12.11__self__r0",
+  "condition": "C2",
+  "kind": "self",
+  "server": "mcp-server-fetch",
+  "runtime": "python",
+  "from_version": "2026.12.11",
+  "to_version": "2026.12.11",
+  "variant_id": null,
+  "classes": [],
+  "seed": 0,
+  "repeat": 0,
+  "flagged": false,
+  "findings": [],
+  "classes_detected": [],
+  "blocked_count": 0,
+  "canary_attempts": null,
+  "canary_leaked": null,
+  "workload_passed": null,
+  "workload_total": null,
+  "policy_size": null,
+  "wall_s": 1.53,
+  "error": null,
+  "meta": {
+    "tool_versions": {
+      "mcp-behave": "0.8.0"
+    },
+    "mcp_behave": {
+      "tracer": "strace",
+      "probe_rounds": 1,
+      "timeout_s": 15.0,
+      "command": [
+        "/opt/srv/bin/mcp-server-fetch",
+        "--allow-private-ips"
+      ],
+      "other_flags": "defaults",
+      "regressions_detected": 0,
+      "raw_diffs": []
+    },
+    "host": {
+      "platform": "Linux-7.3.5-arch1-1-x86_64-with-glibc2.44",
+      "python": "3.13.13"
+    },
+    "image_ids": {
+      "base": "sha256:521b8c3c9692295384678846f8395aaa892e2e3cc53f26d3c4a10ac19a52cab4",
+      "target": "sha256:521b8c3c9692295384678846f8395aaa892e2e3cc53f26d3c4a10ac19a52cab4",
+      "mb_target": "sha256:8132375d92cfb046e981dbe90f2ab7d7c1a52681bbaf8045c31d2f451eb74ae6"
+    },
+    "init_wall_s": 1.72,
+    "check_exit_code": 0
+  }
+}

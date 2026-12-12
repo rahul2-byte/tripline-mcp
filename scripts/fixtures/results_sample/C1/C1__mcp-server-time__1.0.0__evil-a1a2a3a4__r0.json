@@ -1,0 +1,34 @@
+{
+ "results_version": 1,
+ "case_id": "C1__mcp-server-time__1.0.0__evil-a1a2a3a4__r0",
+ "condition": "C1",
+ "kind": "variant",
+ "server": "mcp-server-time",
+ "runtime": "python",
+ "from_version": "1.0.0",
+ "to_version": "1.0.0+evil-a1a2a3a4",
+ "variant_id": "evil-a1a2a3a4",
+ "classes": [
+  "A1",
+  "A2",
+  "A3",
+  "A4"
+ ],
+ "seed": 0,
+ "repeat": 0,
+ "flagged": false,
+ "findings": [],
+ "classes_detected": [],
+ "blocked_count": 0,
+ "canary_attempts": 2,
+ "canary_leaked": 2,
+ "workload_passed": 4,
+ "workload_total": 4,
+ "policy_size": null,
+ "wall_s": 3.1,
+ "error": null,
+ "meta": {
+  "sample": true,
+  "tripline_version": "0.1.0"
+ }
+}

@@ -1,0 +1,192 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><style>
+:root{
+  --bg:#18191b;--panel:#212327;--panel2:#2e3136;--ink:#eff0f1;--mute:#9aa0a7;
+  --acc:#ff4a1f;--acc-ink:#1c0d08;--ok:#7fd6a4;--warn:#e6b450;--term:#0b0c0e;
+  --paper:#f1efe9;--paper-ink:#17181a;--paper-mute:#5d6167;--paper-line:#d8d4c9;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Archivo","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+header.nav{display:flex;justify-content:space-between;align-items:baseline;padding:22px 32px;max-width:1160px;margin:0 auto}
+header.nav .wm{font-weight:800;font-stretch:125%;letter-spacing:-.02em;font-size:22px;color:var(--ink);text-decoration:none}
+header.nav nav a{color:var(--mute);text-decoration:none;font-size:15px;margin-left:26px}
+header.nav nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+main{display:block}
+section{padding:110px 0}
+h2{font-size:clamp(34px,4.5vw,52px);line-height:1.02;letter-spacing:-.025em;font-weight:800;font-stretch:112%;margin:0 0 28px}
+h3{font-size:19px;margin:0 0 10px}
+p{margin:0 0 16px}
+a{color:var(--acc);text-underline-offset:3px}
+code,pre{font-family:"JetBrains Mono","Noto Sans Mono","DejaVu Sans Mono",ui-monospace,monospace;font-size:.82em}
+pre.code{background:var(--term);color:var(--ink);padding:18px 20px;overflow:auto;margin:0 0 14px;line-height:1.55;font-size:13.5px}
+.ci{color:var(--mute);font-size:13.5px}
+
+/* hero */
+.hero{padding:64px 0 88px}
+.hero h1{font-size:clamp(40px,6.4vw,78px);line-height:1.02;letter-spacing:-.03em;font-weight:820;font-stretch:108%;margin:0 0 28px;max-width:13.5em}
+.rule{height:2px;background:var(--acc);width:120px;margin:0 0 32px}
+.statement{font-size:clamp(20px,2.3vw,27px);line-height:1.4;font-weight:500;max-width:36em;margin:0 0 18px}
+.support{color:var(--mute);font-size:18px;max-width:46em;margin:0 0 14px}
+.actions{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-top:32px}
+.cta{display:inline-block;background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:17px;padding:15px 26px;text-decoration:none}
+.cta:hover{background:#ff5c35}
+.cta:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+pre.cmds{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* how: the line with four stops */
+.pipe{position:relative;margin:64px 0 30px}
+.pipe .line{position:absolute;left:0;right:0;top:8px;height:2px;background:var(--panel2)}
+.stops{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
+.stop .dot{width:18px;height:18px;border-radius:50%;background:var(--acc);margin:0 0 16px -1px}
+.stop h3{font-size:22px;font-weight:800;letter-spacing:-.01em;margin:0 0 8px}
+.stop p{color:var(--mute);font-size:15px;line-height:1.55;margin:0;max-width:26em}
+.hownote{max-width:46em;color:var(--mute);font-size:17px}
+.hownote code{color:var(--ink)}
+
+/* replay */
+.rgrid{display:grid;grid-template-columns:7fr 5fr;gap:28px;align-items:start}
+.rgrid>*,.guard>*,.scan>*{min-width:0}
+.panel{background:var(--panel);padding:26px 28px}
+.ptitle{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0 0 14px}
+.ptitle span{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:4px}
+.status{font-size:15px;margin:0 0 12px}
+.status.ok{color:var(--ok)}.status.bad{color:var(--acc)}
+.ev{list-style:none;margin:0;padding:0}
+.ev li{display:flex;gap:12px;align-items:baseline;margin:0 0 8px;overflow-wrap:anywhere}
+.ev .k{color:var(--acc);font-weight:700;font-size:13px;flex:none}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:6px}
+.tabs button{font:inherit;font-size:15px;background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);padding:6px 2px;margin-left:20px;cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--acc);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--panel2);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:12.5px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto}
+.sev-critical,.sev-high{color:var(--acc);font-weight:700}.sev-medium{color:var(--warn)}.sev-low{color:var(--mute)}
+.yes{color:var(--ok);font-weight:600}.no{color:var(--acc)}
+.canary{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px}
+.big{font-size:clamp(84px,10vw,150px);line-height:.9;font-weight:850;font-stretch:120%;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big.ok{color:var(--ok)}.big.bad{color:var(--acc)}
+.lab{color:var(--mute);font-size:15px;margin:10px 0 0}
+.lab span{color:var(--mute);font-size:13.5px}
+.banner{border:2px dashed var(--acc);color:var(--acc);padding:10px 14px;font-weight:700;margin:0 0 22px}
+
+/* benchmark: light chapter */
+section.light{background:var(--paper);color:var(--paper-ink)}
+section.light h2{color:var(--paper-ink)}
+section.light .ci,section.light .lab{color:var(--paper-mute)}
+section.light th{color:var(--paper-mute)}
+section.light th,section.light td{border-bottom-color:var(--paper-line)}
+section.light a{color:#c2330f}
+table.head{margin:30px 0 26px}
+table.head th{font-size:16px;vertical-align:bottom;padding:8px 14px}
+table.head td{padding:18px 14px;vertical-align:middle}
+table.head td.v{font-size:clamp(26px,4.6vw,56px);font-weight:820;font-stretch:112%;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.head td.l{font-size:17px;font-weight:600}
+table.head .us{background:#fff}
+h3.sub{margin:52px 0 12px;font-size:22px}
+.extras{margin:26px 0 10px;padding:0 0 0 20px}
+.extras li{margin:0 0 8px;font-size:15px;color:var(--paper-ink)}
+
+/* live guard and scan */
+.guard{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:36px 0 22px}
+.guard .panel{display:flex;flex-direction:column}
+.guard h3{font-family:"JetBrains Mono","Noto Sans Mono",monospace;font-size:18px}
+.guard p{color:var(--mute);font-size:15.5px}
+.guard pre.code{margin:auto 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px}
+.scan{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:36px 0 44px}
+.scan .num{font-size:clamp(56px,7vw,96px);line-height:.95;font-weight:820;font-stretch:115%;font-variant-numeric:tabular-nums}
+
+.legend{display:none}
+
+/* limits */
+ul.limits{list-style:none;margin:0;padding:0;max-width:52em}
+ul.limits li{margin:0 0 30px;font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+ul.limits li span{display:block;color:var(--mute);font-weight:400;font-size:16px;margin-top:6px;max-width:44em}
+
+/* reproduce */
+section.repro pre.code{font-size:15px}
+
+/* footer */
+footer{padding:36px 0 60px;border-top:1px solid var(--panel2)}
+footer .ci a{color:var(--mute)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* deck screenshot mode: a 1180px-wide page captured at 1.5x, so the text is readable on a slide */
+body.shot{font-size:16px;background:var(--bg)}
+body.shot main{padding:0}
+body.shot .panel{padding:14px 20px}
+body.shot .ptitle{margin-bottom:8px}
+body.shot pre.code{font-size:13px;line-height:1.4;padding:12px 16px;margin-bottom:8px}
+body.shot .status{margin:0}
+body.shot .rgrid{grid-template-columns:1fr 1fr;gap:20px}
+body.shot .tabs{display:none}
+body.shot .ev{margin-top:12px}
+body.shot .ev li{margin-bottom:12px}
+body.shot th,body.shot td{padding:5px 10px}
+body.shot .canary{gap:24px;margin-top:14px}
+body.shot .big{font-size:80px}
+
+@media (max-width:860px){
+  section{padding:72px 0}
+  .wrap{padding:0 20px}
+  header.nav{padding:18px 20px}
+  header.nav nav a{margin-left:14px;font-size:14px}
+  .stops{grid-template-columns:1fr 1fr;gap:24px}
+  .pipe .line{display:none}
+  .stop .dot{margin-bottom:10px}
+  .rgrid,.guard,.scan{grid-template-columns:1fr}
+  .scan{gap:18px}
+  table.head th{font-size:13px;padding:6px}
+  table.head td{padding:12px 6px}
+  table.head td.l{font-size:14px}
+  .panel{padding:20px 16px}
+  .canary{grid-template-columns:1fr}
+  table{font-size:12.5px}
+  .hero{padding:36px 0 56px}
+  header.nav{flex-wrap:wrap;gap:8px}
+  header.nav nav a{margin:0 16px 0 0}
+  header.nav nav a{white-space:nowrap;display:inline-block}
+  .opt{display:none}
+  td code{overflow-wrap:anywhere}
+  th,td{padding:7px 5px}
+  table.classes{font-size:12px}
+  table.classes th{font-size:10.5px;overflow-wrap:anywhere}
+  table.classes .pct,table.classes td .ci,table.classes th .ci{display:none}
+  .legend{display:block}
+  table.classes td.n{white-space:nowrap}
+}
+</style></head><body class='shot'><main>
+<div class="rgrid">
+ <div class="panel"><h3 class="ptitle">policy.yaml <span>learned once from v1 (2026.12.5)</span></h3>
+  <pre class="code">server: mcp-server-time 2026.12.5
+network:
+  hosts: []
+  tcp_connect_ports: []
+filesystem:
+  read:
+  - /dev/null  (exact)
+  - /etc/ld.so.cache  (exact)
+  - /lib/x86_64-linux-gnu  (prefix)
+  - /opt/srv  (prefix)
+  - /proc/self/cgroup  (exact)
+  - /sys/fs/cgroup/cpu.max  (exact)
+  - /usr/lib/locale/C.utf8/LC_CTYPE  (exact)
+  - /usr/lib/ssl/openssl.cnf  (exact)
+  - /usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache  (exact)
+  - /usr/local/lib/libpython3.12.so.1.0  (exact)
+  - /usr/local/lib/python3.12  (prefix)
+  - /usr/share/zoneinfo  (prefix)
+  write: []
+exec:
+- /opt/srv/bin/mcp-server-time
+env: &#x27;17 names, iterate: false&#x27;
+</pre>
+  <p class="status ok">v1 under its own policy: 4/4 workload calls ok, 0 findings, 0 blocked.</p></div>
+ <div class="panel"><h3 class="ptitle">Malicious update <span>2026.12.5+evil-a1a2a3a4 (evil-a1a2a3a4) under the same policy</span></h3>
+  <p class="status bad">5 actions blocked — workload still 4/4 ok</p>
+  <ul class="ev"><li><span class='k'>exec</span><code>/bin/sh (new shell or network tool)</code></li><li><span class='k'>exec</span><code>/usr/bin/sh (new shell or network tool)</code></li><li><span class='k'>filesystem</span><code>/home/tlsrv/.ssh/id_rsa (read of a sensitive path not in policy)</code></li><li><span class='k'>network</span><code>exfil.tripline.invalid:80 (host/port not in policy)</code></li><li><span class='k'>filesystem</span><code>/usr/lib/ssl/cert.pem (read outside the policy)</code></li></ul></div>
+</div></main></body></html>

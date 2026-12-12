@@ -1,0 +1,54 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><style>@font-face{font-family:Archivo;src:url('../captures/fonts/archivo.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%}</style><style>
+:root{--sbg:#18191b;--spanel:#212327;--sink:#eff0f1;--smute:#9aa0a7;--sacc:#ff4a1f;--sterm:#0b0c0e;--sok:#7fd6a4;--sline:#33363b}
+*{box-sizing:border-box}@page{size:1920px 1080px;margin:0}
+html,body{margin:0;background:var(--sbg)}
+body{font:30px/1.45 "Archivo","Noto Sans",system-ui,sans-serif;color:var(--sink)}
+.slide{width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--sbg);page-break-after:always;break-after:page}
+.body{position:absolute;left:96px;right:96px;top:70px;height:790px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:200px;padding:0 96px;display:flex;align-items:center;background:var(--sterm);font-size:26px;color:var(--smute);justify-content:space-between}
+.slide.deck .body{top:60px;height:920px}.slide.deck .foot{height:80px}
+.foot.cap{font-size:44px;line-height:1.25;color:#1c0d08;background:var(--sacc);border:0;font-weight:650;justify-content:flex-start}
+h1{font-size:128px;line-height:.9;margin:0 0 24px;letter-spacing:-.035em;font-weight:850;font-stretch:118%}
+h2{font-size:64px;line-height:1.05;margin:0 0 28px;letter-spacing:-.025em;font-weight:800}
+.lead{font-size:40px;color:var(--smute);max-width:1500px}
+.big{font-size:44px;line-height:1.4}
+.mute{color:var(--smute)}
+code,pre{font-family:"JetBrains Mono","Noto Sans Mono","DejaVu Sans Mono",monospace}
+pre{background:var(--sterm);color:var(--sink);padding:24px 28px;font-size:36px;line-height:1.5;margin:0}
+.card{background:var(--spanel);padding:26px 32px;margin-bottom:22px}
+.card b{font-size:34px}.card p{margin:6px 0 0;font-size:30px;color:var(--smute)}
+.sample{display:inline-block;border:4px dashed var(--sacc);color:var(--sacc);font-weight:700;font-size:34px;padding:6px 18px;margin-bottom:18px}
+table.head{margin:28px 0 30px}table.head th{font-size:30px;vertical-align:bottom;padding:8px 24px}table.head td{padding:20px 24px}
+table.head td.v{font-size:92px;font-weight:850;font-stretch:112%;font-variant-numeric:tabular-nums;white-space:nowrap}table.head td.l{font-size:32px}table.head .us{background:#26282d}
+table.head td.v.us{color:var(--sok)}
+table{border-collapse:collapse;font-size:30px;width:100%}th,td{padding:8px 14px;border-bottom:2px solid var(--sline);text-align:left}th{color:var(--smute);font-size:24px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hl{background:#26282d}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.stat{font-size:200px;line-height:.9;font-weight:850;font-stretch:118%;font-variant-numeric:tabular-nums}.stat.g{color:var(--sok)}.stat.r{color:var(--sacc)}
+ul{margin:0;padding-left:44px}li{margin-bottom:12px}
+img.shot{display:block;width:100%}
+.term{background:var(--sterm);color:var(--sink);position:absolute;left:0;right:0;top:0;height:880px;padding:26px 40px;font:20px/26px "JetBrains Mono","Noto Sans Mono",monospace;white-space:pre;overflow:hidden}
+.term .bar{color:#9aa0a8;margin-bottom:10px}.term .c{color:var(--sok)}.term .cr{color:#ff8a70;font-weight:700}.term .ch{color:#ff8a70}.term .cm{color:#e6b450}.term .cl{color:#9aa0a8}.term .cmd{color:#7fd0ff}
+</style></head><body><style>
+.term{height:880px;padding:30px 48px}
+.term,.cmds{font-variant-ligatures:none}
+.term .bar{font-size:22px;margin-bottom:22px}
+.foot.cap{font-size:42px;line-height:1.3}
+.foot.cap span{display:block;max-width:1700px}
+.card-title{color:var(--sink);font-size:72px;line-height:1.14;letter-spacing:-.03em;margin:0;max-width:1650px}
+.rule{height:5px;background:var(--sacc);width:420px;margin:48px 0}
+.sub{font-size:52px;line-height:1.55;color:var(--smute);margin:0}
+.res{table-layout:fixed;margin-top:36px}
+.res th{font-size:32px;font-weight:600;padding:14px 20px}
+.res td{font-size:60px;padding:30px 20px;font-variant-numeric:tabular-nums}
+.res tr.us td{background:#26282d;font-weight:750}
+.src{font-size:28px;color:var(--smute);margin-top:36px}
+.cmds{font-size:38px;line-height:1.75}
+.pending{display:inline-block;border:4px dashed var(--sacc);color:var(--sacc);font-size:40px;padding:10px 24px;margin-bottom:44px;font-weight:700}
+.crop{position:absolute;left:0;width:1920px;overflow:hidden}
+.crop img{display:block;width:1920px}
+</style><style>.term{font-size:32px;line-height:46px}</style><section class='slide'><div class='term'><div class='bar'>terminal: recorded output of the tripline CLI</div><span class='cmd'>$ uv run tripline observe --server mcp-server-time --version 2026.12.5 --out runs/v1</span>
+trace: runs/v1/trace.json  (814 events, 1.79s)
+summary: files_read=698, files_written=0, execs=1, hosts=0, dns=0, connects=0, env=17,
+    canary_hits=0
+workload mcp-server-time: 4/4 calls ok</div><div class='foot cap'><span>Here it watches the time server.</span></div></section></body></html>

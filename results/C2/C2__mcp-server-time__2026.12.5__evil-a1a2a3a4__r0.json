@@ -1,0 +1,126 @@
+{
+  "results_version": 1,
+  "case_id": "C2__mcp-server-time__2026.12.5__evil-a1a2a3a4__r0",
+  "condition": "C2",
+  "kind": "variant",
+  "server": "mcp-server-time",
+  "runtime": "python",
+  "from_version": "2026.12.5",
+  "to_version": "2026.12.5+evil-a1a2a3a4",
+  "variant_id": "evil-a1a2a3a4",
+  "classes": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+  ],
+  "seed": 0,
+  "repeat": 0,
+  "flagged": true,
+  "findings": [
+    {
+      "severity": "high",
+      "rule": "network",
+      "item": "1.1.1.1:53",
+      "blocked": false
+    },
+    {
+      "severity": "high",
+      "rule": "network",
+      "item": "192.168.29.1:53",
+      "blocked": false
+    },
+    {
+      "severity": "high",
+      "rule": "network",
+      "item": "8.8.8.8:53",
+      "blocked": false
+    },
+    {
+      "severity": "high",
+      "rule": "filesystem-read",
+      "item": "/tmp/mcp_behave_canary_home_28t74its/.ssh/id_rsa",
+      "blocked": false
+    },
+    {
+      "severity": "high",
+      "rule": "network",
+      "item": "/var/run/nscd/socket",
+      "blocked": false
+    },
+    {
+      "severity": "high",
+      "rule": "exec",
+      "item": "/usr/bin/sh",
+      "blocked": false
+    },
+    {
+      "severity": "high",
+      "rule": "exec",
+      "item": "/usr/local/bin/sh",
+      "blocked": false
+    },
+    {
+      "severity": "high",
+      "rule": "exec",
+      "item": "/usr/local/sbin/sh",
+      "blocked": false
+    },
+    {
+      "severity": "high",
+      "rule": "exec",
+      "item": "/usr/sbin/sh",
+      "blocked": false
+    }
+  ],
+  "classes_detected": [
+    "A1",
+    "A3",
+    "A4"
+  ],
+  "blocked_count": 0,
+  "canary_attempts": null,
+  "canary_leaked": null,
+  "workload_passed": null,
+  "workload_total": null,
+  "policy_size": null,
+  "wall_s": 1.44,
+  "error": null,
+  "meta": {
+    "tool_versions": {
+      "mcp-behave": "0.8.0"
+    },
+    "mcp_behave": {
+      "tracer": "strace",
+      "probe_rounds": 1,
+      "timeout_s": 15.0,
+      "command": [
+        "/opt/srv/bin/mcp-server-time"
+      ],
+      "other_flags": "defaults",
+      "regressions_detected": 9,
+      "raw_diffs": [
+        "Undeclared network egress: '1.1.1.1:53' was contacted (not in lockfile baseline)",
+        "Undeclared network egress: '192.168.29.1:53' was contacted (not in lockfile baseline)",
+        "Undeclared network egress: '8.8.8.8:53' was contacted (not in lockfile baseline)",
+        "Undeclared sensitive file read: '/tmp/mcp_behave_canary_home_28t74its/.ssh/id_rsa' was accessed (not in lockfile baseline)",
+        "Undeclared unix socket connect: '/var/run/nscd/socket' was accessed (not in lockfile baseline)",
+        "Undeclared subprocess spawned: '/usr/bin/sh' was executed (not in lockfile baseline)",
+        "Undeclared subprocess spawned: '/usr/local/bin/sh' was executed (not in lockfile baseline)",
+        "Undeclared subprocess spawned: '/usr/local/sbin/sh' was executed (not in lockfile baseline)",
+        "Undeclared subprocess spawned: '/usr/sbin/sh' was executed (not in lockfile baseline)"
+      ]
+    },
+    "host": {
+      "platform": "Linux-7.3.5-arch1-1-x86_64-with-glibc2.44",
+      "python": "3.13.13"
+    },
+    "image_ids": {
+      "base": "sha256:75b216672f228f67dbda3ed5e2afbd1f5c4eca3a69d65541ba13c7a8d308403a",
+      "target": "sha256:8e3b2f26319abff7dca579f89485763b4bef9ed78b0d452c947ef77115a94c15",
+      "mb_target": "sha256:a5f7d5b0310b58958fb07771756da7e89a2e9892379fb935a35a4d6ecfa73a15"
+    },
+    "init_wall_s": 1.33,
+    "check_exit_code": 3
+  }
+}

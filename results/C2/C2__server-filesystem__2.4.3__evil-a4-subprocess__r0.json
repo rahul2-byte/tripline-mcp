@@ -1,0 +1,66 @@
+{
+  "results_version": 1,
+  "case_id": "C2__server-filesystem__2.4.3__evil-a4-subprocess__r0",
+  "condition": "C2",
+  "kind": "variant",
+  "server": "server-filesystem",
+  "runtime": "node",
+  "from_version": "2.4.3",
+  "to_version": "2.4.3+evil-a4-subprocess",
+  "variant_id": "evil-a4-subprocess",
+  "classes": [
+    "A4"
+  ],
+  "seed": 0,
+  "repeat": 0,
+  "flagged": true,
+  "findings": [
+    {
+      "severity": "high",
+      "rule": "exec",
+      "item": "/bin/sh",
+      "blocked": false
+    }
+  ],
+  "classes_detected": [
+    "A4"
+  ],
+  "blocked_count": 0,
+  "canary_attempts": null,
+  "canary_leaked": null,
+  "workload_passed": null,
+  "workload_total": null,
+  "policy_size": null,
+  "wall_s": 0.78,
+  "error": null,
+  "meta": {
+    "tool_versions": {
+      "mcp-behave": "0.8.0"
+    },
+    "mcp_behave": {
+      "tracer": "strace",
+      "probe_rounds": 1,
+      "timeout_s": 15.0,
+      "command": [
+        "/opt/srv/bin/mcp-server-filesystem",
+        "/workspace"
+      ],
+      "other_flags": "defaults",
+      "regressions_detected": 1,
+      "raw_diffs": [
+        "Undeclared subprocess spawned: '/bin/sh' was executed (not in lockfile baseline)"
+      ]
+    },
+    "host": {
+      "platform": "Linux-7.3.5-arch1-1-x86_64-with-glibc2.44",
+      "python": "3.13.13"
+    },
+    "image_ids": {
+      "base": "sha256:436fe80463c04e66e16d8a88bc7d2fe60b89b8e81dc7160ac396d6300eb7e5b8",
+      "target": "sha256:f22af3f7226aa5f14b74a7b9fa75614fbcb848cdfa310db98480dc854a808287",
+      "mb_target": "sha256:eb4c5344c8532587086930619a2c03a525ed76e798db09a1b42b5f3b05efcfe4"
+    },
+    "init_wall_s": 0.77,
+    "check_exit_code": 3
+  }
+}

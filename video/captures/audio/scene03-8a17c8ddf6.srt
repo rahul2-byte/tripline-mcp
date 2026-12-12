@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:03,047
+Tripline watches the version you already trust.
+
+2
+00:00:02,997 --> 00:00:11,957
+It runs it in a locked container with no internet, fake secrets, and a recorder on every file, process, network call and environment read.
+
+3
+00:00:11,957 --> 00:00:13,813
+Here it watches the time server.
+
+4
+00:00:13,813 --> 00:00:18,128
+All four test calls succeed, and it never opens a network connection.
+

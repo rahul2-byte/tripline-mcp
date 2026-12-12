@@ -1,0 +1,5 @@
+$ uv run tripline run --variant evil-a1a2a3a4 --policy runs/policy.yaml --out runs/evil
+trace: runs/evil/trace.json  (805 events, 2.23s)
+summary: files_read=701, files_written=0, execs=1, hosts=1, dns=0, connects=1, env=28, canary_hits=0
+workload mcp-server-time: 4/4 calls ok
+mode enforce: 10 findings, 6 blocked  (findings: runs/evil/findings.json)

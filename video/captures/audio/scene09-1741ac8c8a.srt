@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:02,126
+Tripline is open source.
+
+2
+00:00:02,076 --> 00:00:05,181
+Clone it, and try it on a server you already use.
+
+3
+00:00:05,181 --> 00:00:06,221
+Tripline.
+
+4
+00:00:06,221 --> 00:00:08,931
+Check the update before your agent trusts it.
+
