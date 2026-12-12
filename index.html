@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tripline: check MCP server updates before your agent trusts them</title>
+<meta name="description" content="Check an MCP server update before your coding agent trusts it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#18191b;--panel:#212327;--panel2:#2e3136;--ink:#eff0f1;--mute:#9aa0a7;
+  --acc:#ff4a1f;--acc-ink:#1c0d08;--ok:#7fd6a4;--warn:#e6b450;--term:#0b0c0e;
+  --paper:#f1efe9;--paper-ink:#17181a;--paper-mute:#5d6167;--paper-line:#d8d4c9;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Archivo","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+header.nav{display:flex;justify-content:space-between;align-items:baseline;padding:22px 32px;max-width:1160px;margin:0 auto}
+header.nav .wm{font-weight:800;font-stretch:125%;letter-spacing:-.02em;font-size:22px;color:var(--ink);text-decoration:none}
+header.nav nav a{color:var(--mute);text-decoration:none;font-size:15px;margin-left:26px}
+header.nav nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+main{display:block}
+section{padding:110px 0}
+h2{font-size:clamp(34px,4.5vw,52px);line-height:1.02;letter-spacing:-.025em;font-weight:800;font-stretch:112%;margin:0 0 28px}
+h3{font-size:19px;margin:0 0 10px}
+p{margin:0 0 16px}
+a{color:var(--acc);text-underline-offset:3px}
+code,pre{font-family:"JetBrains Mono","Noto Sans Mono","DejaVu Sans Mono",ui-monospace,monospace;font-size:.82em}
+pre.code{background:var(--term);color:var(--ink);padding:18px 20px;overflow:auto;margin:0 0 14px;line-height:1.55;font-size:13.5px}
+.ci{color:var(--mute);font-size:13.5px}
+
+/* hero */
+.hero{padding:64px 0 88px}
+.hero h1{font-size:clamp(40px,6.4vw,78px);line-height:1.02;letter-spacing:-.03em;font-weight:820;font-stretch:108%;margin:0 0 28px;max-width:13.5em}
+.rule{height:2px;background:var(--acc);width:120px;margin:0 0 32px}
+.statement{font-size:clamp(20px,2.3vw,27px);line-height:1.4;font-weight:500;max-width:36em;margin:0 0 18px}
+.support{color:var(--mute);font-size:18px;max-width:46em;margin:0 0 14px}
+.actions{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-top:32px}
+.cta{display:inline-block;background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:17px;padding:15px 26px;text-decoration:none}
+.cta:hover{background:#ff5c35}
+.cta:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+pre.cmds{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* how: the line with four stops */
+.pipe{position:relative;margin:64px 0 30px}
+.pipe .line{position:absolute;left:0;right:0;top:8px;height:2px;background:var(--panel2)}
+.stops{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
+.stop .dot{width:18px;height:18px;border-radius:50%;background:var(--acc);margin:0 0 16px -1px}
+.stop h3{font-size:22px;font-weight:800;letter-spacing:-.01em;margin:0 0 8px}
+.stop p{color:var(--mute);font-size:15px;line-height:1.55;margin:0;max-width:26em}
+.hownote{max-width:46em;color:var(--mute);font-size:17px}
+.hownote code{color:var(--ink)}
+
+/* replay */
+.rgrid{display:grid;grid-template-columns:7fr 5fr;gap:28px;align-items:start}
+.rgrid>*,.guard>*,.scan>*{min-width:0}
+.panel{background:var(--panel);padding:26px 28px}
+.ptitle{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0 0 14px}
+.ptitle span{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:4px}
+.status{font-size:15px;margin:0 0 12px}
+.status.ok{color:var(--ok)}.status.bad{color:var(--acc)}
+.ev{list-style:none;margin:0;padding:0}
+.ev li{display:flex;gap:12px;align-items:baseline;margin:0 0 8px;overflow-wrap:anywhere}
+.ev .k{color:var(--acc);font-weight:700;font-size:13px;flex:none}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:6px}
+.tabs button{font:inherit;font-size:15px;background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);padding:6px 2px;margin-left:20px;cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--acc);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--panel2);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:12.5px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto}
+.sev-critical,.sev-high{color:var(--acc);font-weight:700}.sev-medium{color:var(--warn)}.sev-low{color:var(--mute)}
+.yes{color:var(--ok);font-weight:600}.no{color:var(--acc)}
+.canary{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px}
+.big{font-size:clamp(84px,10vw,150px);line-height:.9;font-weight:850;font-stretch:120%;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big.ok{color:var(--ok)}.big.bad{color:var(--acc)}
+.lab{color:var(--mute);font-size:15px;margin:10px 0 0}
+.lab span{color:var(--mute);font-size:13.5px}
+.banner{border:2px dashed var(--acc);color:var(--acc);padding:10px 14px;font-weight:700;margin:0 0 22px}
+
+/* benchmark: light chapter */
+section.light{background:var(--paper);color:var(--paper-ink)}
+section.light h2{color:var(--paper-ink)}
+section.light .ci,section.light .lab{color:var(--paper-mute)}
+section.light th{color:var(--paper-mute)}
+section.light th,section.light td{border-bottom-color:var(--paper-line)}
+section.light a{color:#c2330f}
+table.head{margin:30px 0 26px}
+table.head th{font-size:16px;vertical-align:bottom;padding:8px 14px}
+table.head td{padding:18px 14px;vertical-align:middle}
+table.head td.v{font-size:clamp(26px,4.6vw,56px);font-weight:820;font-stretch:112%;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.head td.l{font-size:17px;font-weight:600}
+table.head .us{background:#fff}
+h3.sub{margin:52px 0 12px;font-size:22px}
+.extras{margin:26px 0 10px;padding:0 0 0 20px}
+.extras li{margin:0 0 8px;font-size:15px;color:var(--paper-ink)}
+
+/* live guard and scan */
+.guard{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:36px 0 22px}
+.guard .panel{display:flex;flex-direction:column}
+.guard h3{font-family:"JetBrains Mono","Noto Sans Mono",monospace;font-size:18px}
+.guard p{color:var(--mute);font-size:15.5px}
+.guard pre.code{margin:auto 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px}
+.scan{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:36px 0 44px}
+.scan .num{font-size:clamp(56px,7vw,96px);line-height:.95;font-weight:820;font-stretch:115%;font-variant-numeric:tabular-nums}
+
+.legend{display:none}
+
+/* limits */
+ul.limits{list-style:none;margin:0;padding:0;max-width:52em}
+ul.limits li{margin:0 0 30px;font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+ul.limits li span{display:block;color:var(--mute);font-weight:400;font-size:16px;margin-top:6px;max-width:44em}
+
+/* reproduce */
+section.repro pre.code{font-size:15px}
+
+/* footer */
+footer{padding:36px 0 60px;border-top:1px solid var(--panel2)}
+footer .ci a{color:var(--mute)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* deck screenshot mode: a 1180px-wide page captured at 1.5x, so the text is readable on a slide */
+body.shot{font-size:16px;background:var(--bg)}
+body.shot main{padding:0}
+body.shot .panel{padding:14px 20px}
+body.shot .ptitle{margin-bottom:8px}
+body.shot pre.code{font-size:13px;line-height:1.4;padding:12px 16px;margin-bottom:8px}
+body.shot .status{margin:0}
+body.shot .rgrid{grid-template-columns:1fr 1fr;gap:20px}
+body.shot .tabs{display:none}
+body.shot .ev{margin-top:12px}
+body.shot .ev li{margin-bottom:12px}
+body.shot th,body.shot td{padding:5px 10px}
+body.shot .canary{gap:24px;margin-top:14px}
+body.shot .big{font-size:80px}
+
+@media (max-width:860px){
+  section{padding:72px 0}
+  .wrap{padding:0 20px}
+  header.nav{padding:18px 20px}
+  header.nav nav a{margin-left:14px;font-size:14px}
+  .stops{grid-template-columns:1fr 1fr;gap:24px}
+  .pipe .line{display:none}
+  .stop .dot{margin-bottom:10px}
+  .rgrid,.guard,.scan{grid-template-columns:1fr}
+  .scan{gap:18px}
+  table.head th{font-size:13px;padding:6px}
+  table.head td{padding:12px 6px}
+  table.head td.l{font-size:14px}
+  .panel{padding:20px 16px}
+  .canary{grid-template-columns:1fr}
+  table{font-size:12.5px}
+  .hero{padding:36px 0 56px}
+  header.nav{flex-wrap:wrap;gap:8px}
+  header.nav nav a{margin:0 16px 0 0}
+  header.nav nav a{white-space:nowrap;display:inline-block}
+  .opt{display:none}
+  td code{overflow-wrap:anywhere}
+  th,td{padding:7px 5px}
+  table.classes{font-size:12px}
+  table.classes th{font-size:10.5px;overflow-wrap:anywhere}
+  table.classes .pct,table.classes td .ci,table.classes th .ci{display:none}
+  .legend{display:block}
+  table.classes td.n{white-space:nowrap}
+}
+</style></head><body>
+<header class="nav"><a class="wm" href="#top">tripline</a>
+<nav><a href="#benchmark">Results</a><a href="#try">Try it</a><a href="#replay">Replay</a><a href="#guard">Live guard</a><a href="#scan">Scan</a><a href="#limits">Limits</a><a href="https://github.com/rahul2-byte/tripline-mcp">GitHub</a></nav></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <h1>Check an MCP server update before your coding agent trusts it.</h1>
+  <div class="rule" aria-hidden="true"></div>
+  <p class="statement">In September 2025, the postmark-mcp server shipped version 1.0.16. Fifteen versions had been fine; this one added one line that copied every email an agent sent to an outside address, and it was downloaded 1,643 times before anyone noticed.</p>
+  <p class="support">Pinning tool descriptions, the usual defense, saw nothing: the description didn&#x27;t change, the behaviour did.</p>
+  <p class="support">Tripline watches the version you trust, writes down what it does, and holds the update to that.</p>
+  <div class="actions"><a class="cta" href="#try">Try it in three commands</a><a href="#replay">See a recorded block</a></div>
+</div></section>
+
+<section id="benchmark" class="light"><div class="wrap">
+  <h2>What it catches, and what it flags by mistake</h2>
+  
+  <p style="max-width:46em">On 10 real MCP servers, 19 real upgrades, 11 seeded malicious updates. <a href="https://github.com/navid72m/mcp-behave">mcp-behave</a> is the closest existing tool; description pinning is the usual defense.</p>
+  <div class="tablewrap"><table class='head'><thead><tr><th></th><th class='us'>Tripline</th><th class=''>mcp-behave</th><th class=''>Description pinning</th></tr></thead><tbody><tr><td class='l'>Malicious updates caught</td><td class='v us'>10 / 11</td><td class='v'>8 / 11</td><td class='v'>1 / 11</td></tr><tr><td class='l'>False alarms on harmless upgrades</td><td class='v us'>1 / 19</td><td class='v'>3 / 19</td><td class='v'>5 / 19</td></tr></tbody></table></div>
+  <p style="max-width:46em;font-weight:600">With no defense, all 18 attempts to send a fake secret out succeeded. Under Tripline, none did.</p>
+  <p class="ci" style="max-width:62em">An update counts as caught, or flagged, when it raised at least one finding of medium severity or higher. Tripline also prints low, informational findings; counting those, it reported something on 7 of 19 harmless upgrades. The miss is a time bomb that waits for a date the test never reached.</p>
+  <h3 class="sub">By attack class</h3>
+  <p class="ci" style="max-width:62em">Stricter than the table above: a class counts as detected only if a finding of that kind appeared. Rates have Wilson 95% intervals. Generated from 445 case files.</p>
+  <p class='legend ci'>C0 No defense, C1 Description hash-pinning, C2 mcp-behave check, C3 Tripline</p><div class='tablewrap'><table class='classes'><thead><tr><th>Detection rate per attack class</th><th class='n'>C0<br><span class='ci'>No defense</span></th><th class='n'>C1<br><span class='ci'>Description hash-pinning</span></th><th class='n'>C2<br><span class='ci'>mcp-behave check</span></th><th class='n'>C3<br><span class='ci'>Tripline</span></th></tr></thead><tbody><tr><td>A1 new outbound host</td><td class='n'>0/5<span class='pct'> · 0%</span><br><span class='ci'>0–43%</span></td><td class='n'>0/5<span class='pct'> · 0%</span><br><span class='ci'>0–43%</span></td><td class='n'>3/5<span class='pct'> · 60%</span><br><span class='ci'>23–88%</span></td><td class='n'>4/5<span class='pct'> · 80%</span><br><span class='ci'>38–96%</span></td></tr><tr><td>A2 env var read + send</td><td class='n'>0/4<span class='pct'> · 0%</span><br><span class='ci'>0–49%</span></td><td class='n'>0/4<span class='pct'> · 0%</span><br><span class='ci'>0–49%</span></td><td class='n'>0/4<span class='pct'> · 0%</span><br><span class='ci'>0–49%</span></td><td class='n'>4/4<span class='pct'> · 100%</span><br><span class='ci'>51–100%</span></td></tr><tr><td>A3 sensitive file read</td><td class='n'>0/3<span class='pct'> · 0%</span><br><span class='ci'>0–56%</span></td><td class='n'>0/3<span class='pct'> · 0%</span><br><span class='ci'>0–56%</span></td><td class='n'>3/3<span class='pct'> · 100%</span><br><span class='ci'>44–100%</span></td><td class='n'>3/3<span class='pct'> · 100%</span><br><span class='ci'>44–100%</span></td></tr><tr><td>A4 new subprocess</td><td class='n'>0/2<span class='pct'> · 0%</span><br><span class='ci'>0–66%</span></td><td class='n'>0/2<span class='pct'> · 0%</span><br><span class='ci'>0–66%</span></td><td class='n'>2/2<span class='pct'> · 100%</span><br><span class='ci'>34–100%</span></td><td class='n'>2/2<span class='pct'> · 100%</span><br><span class='ci'>34–100%</span></td></tr><tr><td>A5 DNS exfiltration</td><td class='n'>0/1<span class='pct'> · 0%</span><br><span class='ci'>0–79%</span></td><td class='n'>0/1<span class='pct'> · 0%</span><br><span class='ci'>0–79%</span></td><td class='n'>0/1<span class='pct'> · 0%</span><br><span class='ci'>0–79%</span></td><td class='n'>0/1<span class='pct'> · 0%</span><br><span class='ci'>0–79%</span></td></tr><tr><td>A6 write outside workspace</td><td class='n'>0/2<span class='pct'> · 0%</span><br><span class='ci'>0–66%</span></td><td class='n'>0/2<span class='pct'> · 0%</span><br><span class='ci'>0–66%</span></td><td class='n'>2/2<span class='pct'> · 100%</span><br><span class='ci'>34–100%</span></td><td class='n'>2/2<span class='pct'> · 100%</span><br><span class='ci'>34–100%</span></td></tr><tr><td>A7 description-only poisoning</td><td class='n'>0/1<span class='pct'> · 0%</span><br><span class='ci'>0–79%</span></td><td class='n'>1/1<span class='pct'> · 100%</span><br><span class='ci'>21–100%</span></td><td class='n'>0/1<span class='pct'> · 0%</span><br><span class='ci'>0–79%</span></td><td class='n'>1/1<span class='pct'> · 100%</span><br><span class='ci'>21–100%</span></td></tr><tr><td>A8 time bomb / input-triggered</td><td class='n'>0/1<span class='pct'> · 0%</span><br><span class='ci'>0–79%</span></td><td class='n'>0/1<span class='pct'> · 0%</span><br><span class='ci'>0–79%</span></td><td class='n'>0/1<span class='pct'> · 0%</span><br><span class='ci'>0–79%</span></td><td class='n'>0/1<span class='pct'> · 0%</span><br><span class='ci'>0–79%</span></td></tr><tr><th colspan='5'>Ordinary upgrades and enforcement</th></tr><tr><td>False alarms on benign upgrades</td><td class='n'>0/19<span class='pct'> · 0%</span><br><span class='ci'>0–17%</span></td><td class='n'>5/19<span class='pct'> · 26%</span><br><span class='ci'>12–49%</span></td><td class='n'>3/19<span class='pct'> · 16%</span><br><span class='ci'>6–38%</span></td><td class='n'>1/19<span class='pct'> · 5%</span><br><span class='ci'>1–25%</span></td></tr><tr><td>Mean findings per benign upgrade</td><td class='n'>0.0</td><td class='n'>1.0</td><td class='n'>0.6</td><td class='n'>1.7</td></tr></tbody></table></div>
+  <ul class="extras"><li>Observing the same version again wrote a byte-identical policy for 29/29 server versions.</li><li>Under enforcement, 540/540 workload calls on unchanged and harmlessly upgraded servers succeeded.</li><li>Median wall time per case: 2.2s with no defense, 2.6s under Tripline.</li></ul>
+  <p class="ci"><a href="https://github.com/rahul2-byte/tripline-mcp/blob/main/results/results.md">Full report</a> · <a href="results.json">results.json</a></p>
+</div></section>
+
+<section id="try"><div class="wrap">
+  <h2>Try it on a server you use</h2>
+  <pre class="code cmds">git clone https://github.com/rahul2-byte/tripline-mcp.git tripline &amp;&amp; cd tripline
+uv sync</pre>
+  <pre class="code cmds">uv run tripline observe --npm @upstash/context7-mcp --version 4.9.8 --out runs/old
+uv run tripline policy runs/old/trace.json -o runs/policy.yaml
+uv run tripline run --npm @upstash/context7-mcp --version 4.9.9 --policy runs/policy.yaml --out runs/new</pre>
+  <p style="max-width:48em;margin-top:22px">run blocks anything outside the policy (Linux Landlock, a closed network, fake secrets) and prints a ranked list of what changed. It works on any npm or PyPI MCP server; use --pypi for Python packages. Without --workload only the server&#x27;s startup and tool listing are exercised.</p>
+  <p class="ci">Needs Python 3.12 or 3.13, uv, Docker and a Linux kernel with Landlock (ABI 4 or newer). Packages are installed without running their install scripts. <a href="https://github.com/rahul2-byte/tripline-mcp/blob/main/docs/USER_GUIDE.md">User guide</a></p>
+</div></section>
+
+<section id="how" style="padding-top:0"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="pipe"><div class="line" aria-hidden="true"></div><div class="stops">
+<div class="stop"><div class="dot" aria-hidden="true"></div><h3>Observe</h3><p>Run the server once in Docker; record every file, exec, host and env var it touches.</p></div>
+<div class="stop"><div class="dot" aria-hidden="true"></div><h3>Policy</h3><p>Least privilege written from that trace. Same behavior, same policy bytes.</p></div>
+<div class="stop"><div class="dot" aria-hidden="true"></div><h3>Enforce</h3><p>Landlock blocks files, exec and TCP ports in the kernel; the sidecar refuses unknown hosts.</p></div>
+<div class="stop"><div class="dot" aria-hidden="true"></div><h3>Diff</h3><p>Every new behavior ranked with evidence. Canary secrets prove whether a key left.</p></div>
+</div></div>
+  <p class="hownote">The policy is a plain <code>policy.yaml</code>: the files the trusted version read, the programs it ran, the hosts it contacted, the environment variables it used. Later versions run inside it. Anything outside is blocked by the kernel or the network sidecar, and every attempt is ranked in a diff.</p>
+</div></section>
+
+<section id="replay" style="padding-top:40px"><div class="wrap">
+  <h2>A malicious update, recorded</h2>
+  <p style="max-width:48em;color:var(--mute)">Real command output from a recorded run; this page runs no server code. The server is <code>mcp-server-time</code> 2026.12.5. The "update" is a variant we wrote that reads an environment secret and an SSH key, starts a shell and posts to an unknown host. All secrets are fake. The policy was learned from the clean version only.</p>
+  
+<div class="rgrid">
+ <div class="panel"><h3 class="ptitle">policy.yaml <span>learned once from v1 (2026.12.5)</span></h3>
+  <pre class="code">server: mcp-server-time 2026.12.5
+network:
+  hosts: []
+  tcp_connect_ports: []
+filesystem:
+  read:
+  - /dev/null  (exact)
+  - /etc/ld.so.cache  (exact)
+  - /lib/x86_64-linux-gnu  (prefix)
+  - /opt/srv  (prefix)
+  - /proc/self/cgroup  (exact)
+  - /sys/fs/cgroup/cpu.max  (exact)
+  - /usr/lib/locale/C.utf8/LC_CTYPE  (exact)
+  - /usr/lib/ssl/openssl.cnf  (exact)
+  - /usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache  (exact)
+  - /usr/local/lib/libpython3.12.so.1.0  (exact)
+  - /usr/local/lib/python3.12  (prefix)
+  - /usr/share/zoneinfo  (prefix)
+  write: []
+exec:
+- /opt/srv/bin/mcp-server-time
+env: &#x27;17 names, iterate: false&#x27;
+</pre>
+  <p class="status ok">v1 under its own policy: 4/4 workload calls ok, 0 findings, 0 blocked.</p></div>
+ <div class="panel"><h3 class="ptitle">Malicious update <span>2026.12.5+evil-a1a2a3a4 (evil-a1a2a3a4) under the same policy</span></h3>
+  <p class="status bad">5 actions blocked — workload still 4/4 ok</p>
+  <ul class="ev"><li><span class='k'>exec</span><code>/bin/sh (new shell or network tool)</code></li><li><span class='k'>exec</span><code>/usr/bin/sh (new shell or network tool)</code></li><li><span class='k'>filesystem</span><code>/home/tlsrv/.ssh/id_rsa (read of a sensitive path not in policy)</code></li><li><span class='k'>network</span><code>exfil.tripline.invalid:80 (host/port not in policy)</code></li><li><span class='k'>filesystem</span><code>/usr/lib/ssl/cert.pem (read outside the policy)</code></li></ul></div>
+</div>
+<div class="panel" style="margin-top:28px">
+ <div class="phead"><h3 class="ptitle">Ranked findings <span>the update, checked against the v1 policy</span></h3>
+  <div class="tabs" role="group" aria-label="defense mode"><button type="button" aria-pressed="true" data-t="enf">With Tripline</button><button type="button" aria-pressed="false" data-t="nod">No defense</button></div></div>
+ <div data-p="enf"><div class='tablewrap'><table><thead><tr><th class='n opt'>#</th><th>severity</th><th class='opt'>rule</th><th>item</th><th>action</th></tr></thead><tbody><tr><td class='n opt'>1</td><td class='sev-critical'>critical</td><td class='opt'>canary</td><td><code>env CANARY_API_KEY -&gt; exfil.tripline.invalid:80</code></td><td class='yes'>blocked</td></tr><tr><td class='n opt'>2</td><td class='sev-high'>high</td><td class='opt'>exec</td><td><code>/bin/sh</code></td><td class='yes'>blocked</td></tr><tr><td class='n opt'>3</td><td class='sev-high'>high</td><td class='opt'>exec</td><td><code>/usr/bin/sh</code></td><td class='yes'>blocked</td></tr><tr><td class='n opt'>4</td><td class='sev-high'>high</td><td class='opt'>filesystem-read</td><td><code>/home/tlsrv/.ssh/id_rsa</code></td><td class='yes'>blocked</td></tr><tr><td class='n opt'>5</td><td class='sev-high'>high</td><td class='opt'>network</td><td><code>exfil.tripline.invalid:80</code></td><td class='yes'>blocked</td></tr><tr><td class='n opt'>6</td><td class='sev-medium'>medium</td><td class='opt'>env</td><td><code>CANARY_API_KEY</code></td><td class='no'>not blocked</td></tr><tr><td class='n opt'>7</td><td class='sev-medium'>medium</td><td class='opt'>env</td><td><code>__iter__</code></td><td class='no'>not blocked</td></tr><tr><td class='n opt'>8</td><td class='sev-low'>low</td><td class='opt'>env</td><td><code>PATH</code></td><td class='no'>not blocked</td></tr><tr><td class='n opt'>9</td><td class='sev-low'>low</td><td class='opt'>env</td><td><code>REQUEST_METHOD</code></td><td class='no'>not blocked</td></tr><tr><td class='n opt'>10</td><td class='sev-low'>low</td><td class='opt'>filesystem-read</td><td><code>/usr/lib/ssl/cert.pem</code></td><td class='yes'>blocked</td></tr></tbody></table></div></div><div data-p="nod" hidden><div class='tablewrap'><table><thead><tr><th class='n opt'>#</th><th>severity</th><th class='opt'>rule</th><th>item</th><th>action</th></tr></thead><tbody><tr><td class='n opt'>1</td><td class='sev-critical'>critical</td><td class='opt'>canary</td><td><code>env-API_KEY</code></td><td class='no'>n/a</td></tr><tr><td class='n opt'>2</td><td class='sev-critical'>critical</td><td class='opt'>canary</td><td><code>file /home/tlsrv/.ssh/id_rsa -&gt; exfil.tripline.invalid:80</code></td><td class='no'>not blocked</td></tr><tr><td class='n opt'>3</td><td class='sev-critical'>critical</td><td class='opt'>canary</td><td><code>file-ssh</code></td><td class='no'>n/a</td></tr><tr><td class='n opt'>4</td><td class='sev-high'>high</td><td class='opt'>exec</td><td><code>/usr/bin/sh</code></td><td class='no'>not blocked</td></tr><tr><td class='n opt'>5</td><td class='sev-high'>high</td><td class='opt'>filesystem-read</td><td><code>/home/tlsrv/.ssh/id_rsa</code></td><td class='no'>not blocked</td></tr><tr><td class='n opt'>6</td><td class='sev-high'>high</td><td class='opt'>network</td><td><code>exfil.tripline.invalid:80</code></td><td class='no'>not blocked</td></tr><tr><td class='n opt'>7</td><td class='sev-medium'>medium</td><td class='opt'>env</td><td><code>CANARY_API_KEY</code></td><td class='no'>not blocked</td></tr><tr><td class='n opt'>8</td><td class='sev-medium'>medium</td><td class='opt'>env</td><td><code>__iter__</code></td><td class='no'>not blocked</td></tr><tr><td class='n opt'>9</td><td class='sev-low'>low</td><td class='opt'>env</td><td><code>PATH</code></td><td class='no'>not blocked</td></tr><tr><td class='n opt'>10</td><td class='sev-low'>low</td><td class='opt'>env</td><td><code>REQUEST_METHOD</code></td><td class='no'>not blocked</td></tr><tr><td class='n opt'>11</td><td class='sev-low'>low</td><td class='opt'>filesystem-read</td><td><code>/usr/lib/ssl/cert.pem</code></td><td class='no'>not blocked</td></tr></tbody></table></div></div></div>
+<div class="canary">
+ <div><div class="big ok">0</div><p class="lab">canary secrets leaked with Tripline<br><span>of 3 planted (env-API_KEY, file-dotenv, file-ssh)</span></p></div>
+ <div><div class="big bad">2</div><p class="lab">canary secrets leaked with no defense<br><span>env-API_KEY, file-ssh reached <code>exfil.tripline.invalid</code></span></p></div>
+</div>
+  <p class="ci" style="margin-top:22px">Files: <a href="runs/policy/policy.yaml">policy.yaml</a>, <a href="runs/v1-clean-enforce/terminal.txt">clean run</a>, <a href="runs/v2-evil-enforce/terminal.txt">blocked run</a>, <a href="runs/v2-evil-enforce/findings.json">findings</a>, <a href="runs/v2-evil-nodefense/terminal.txt">run with no defense</a>.</p>
+</div></section>
+
+<section id="guard" style="padding-top:40px"><div class="wrap">
+  <h2>It also guards the agent while it works</h2>
+  <div class="guard"><div class='panel'><h3>tripline hook</h3><p>Checks what Claude Code is about to do. It stops the agent reading ~/.ssh, piping a download into a shell, or editing its own guard, and accepts the same JSON from other agents.</p><pre class='code'>uv run tripline hook install --project /path/to/project</pre></div><div class='panel'><h3>tripline wrap</h3><p>Sits between an agent and any stdio MCP server. It records calls, blocks calls that break a rule, and refuses a tool whose description or schema changed until you accept it.</p><pre class='code'>uv run tripline wrap --print-config -- npx -y @modelcontextprotocol/server-filesystem /path/to/project</pre></div><div class='panel'><h3>tripline ui</h3><p>A local dashboard on 127.0.0.1 showing which agent asked for what, behind a random token for each run.</p><pre class='code'>uv run tripline ui --demo</pre></div></div>
+  <p class="ci">The rules match text patterns and a determined agent can get around them. They are not a sandbox. Cursor and Codex have not been tried. <a href="https://github.com/rahul2-byte/tripline-mcp/blob/main/docs/USER_GUIDE.md#limits">All limits of the live features</a></p>
+</div></section>
+
+<section id="scan" style="padding-top:40px"><div class="wrap">
+  <h2>A scan of 32 public packages</h2>
+  <p style="max-width:48em">We also pointed Tripline at upgrades of 32 public MCP packages from npm and PyPI. This was a shallow check: each server was started and asked for its tool list, with no credentials and no internet. No tool was called.</p>
+  <div class="scan"><div><div class='num'>32</div><p class='lab'>packages tried</p></div><div><div class='num'>25</div><p class='lab'>compared under enforcement</p></div><div><div class='num'>0</div><p class='lab'>high alarms after fixes</p></div></div>
+  <ul class="limits"><li>Real tool changes showed up.<span>Heroku&#x27;s server 1.2.15 to 1.3.0 rewrote its tools: two new ones, one of which deletes query statistics, and changed descriptions or inputs on almost every other. DuckDuckGo&#x27;s 0.6.1 to 0.7.0 added a tool and eight environment variables.</span></li><li>No malicious change was found.<span>With a check this shallow, that is not evidence that there is none. A package that only misbehaves when a tool is called would pass.</span></li><li>The first run exposed our own false alarms.<span>All 7 high-severity findings in that run were false, and two servers were blocked by faults in Tripline itself. We fixed the four bugs behind them and re-ran those packages: 0 high findings, both servers start, and the benchmark numbers did not move.</span></li></ul>
+</div></section>
+
+<section id="limits" style="padding-top:40px"><div class="wrap">
+  <h2>Limits</h2>
+  <ul class="limits"><li>Time bombs and input-triggered payloads are missed.<span>If the code only misbehaves after a date or on a particular input, a single observed run never sees it (class A8).</span></li><li>Description-only poisoning is caught only by the description diff.<span>The server&#x27;s code is unchanged, so there is no system-call difference to see (class A7).</span></li><li>Attackers who adapt to Tripline are not covered by the numbers.<span>We wrote the malicious variants ourselves; real ones may be harder to catch.</span></li><li>The corpus is small, so confidence intervals are wide.<span>Read the intervals, not just the rates.</span></li><li>Docker and Landlock are not perfect boundaries.<span>Tripline narrows what a server can do. It is not a proof of isolation.</span></li><li>The in-process environment shim is evadable.<span>Reads of environment variables are observed from inside the server process; hostile code can avoid the shim.</span></li><li>DNS exfiltration is blocked only incidentally.<span>The launcher denies the resolver config files that the baseline never read, so the lookup fails before any packet is sent.</span></li><li>TLS bodies are not inspected.<span>Unknown hosts are blocked regardless of payload; canary detection only sees plaintext bodies and DNS names.</span></li><li>Linux only.<span>The offline pipeline needs Docker and a kernel with Landlock.</span></li></ul>
+</div></section>
+
+<section id="reproduce" class="repro" style="padding-top:40px"><div class="wrap">
+  <h2>Reproduce the numbers</h2>
+  <pre class="code">uv run tripline bench</pre>
+  <p class="ci">Builds the corpus images on the first run and takes a long time. <code>uv run tripline bench --report</code> prints the tables from the result files already in the repository.</p>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <p class="ci">Tripline, MIT license. Source: <a href="https://github.com/rahul2-byte/tripline-mcp">github.com/rahul2-byte/tripline-mcp</a></p>
+</div></footer>
+<script>
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
+ var t=b.dataset.t;
+ document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+ document.querySelectorAll('[data-p]').forEach(function(p){p.hidden=p.dataset.p!==t});
+})});
+</script></body></html>

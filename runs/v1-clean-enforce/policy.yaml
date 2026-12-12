@@ -1,0 +1,89 @@
+policy_version: 1
+server:
+  name: mcp-server-time
+  version: 2026.12.5
+sources:
+- seed: 0
+  events: 814
+  sha256: 2aec410c9f0e09be6d1eef3e996d84de8bcf5519251fd39cba04e59be492d013
+network:
+  hosts: []
+  tcp_connect_ports: []
+  raw_connects: []
+filesystem:
+  read:
+  - path: /dev/null
+    match: exact
+    confidence: observed
+  - path: /etc/ld.so.cache
+    match: exact
+    confidence: observed
+  - path: /lib/x86_64-linux-gnu
+    match: prefix
+    confidence: generalized
+    reason: runtime tree, 13 files observed
+  - path: /opt/srv
+    match: prefix
+    confidence: generalized
+    reason: runtime tree, 422 files observed
+  - path: /proc/self/cgroup
+    match: exact
+    confidence: observed
+  - path: /sys/fs/cgroup/cpu.max
+    match: exact
+    confidence: observed
+  - path: /usr/lib/locale/C.utf8/LC_CTYPE
+    match: exact
+    confidence: observed
+  - path: /usr/lib/ssl/openssl.cnf
+    match: exact
+    confidence: observed
+  - path: /usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache
+    match: exact
+    confidence: observed
+  - path: /usr/local/lib/libpython3.12.so.1.0
+    match: exact
+    confidence: observed
+  - path: /usr/local/lib/python3.12
+    match: prefix
+    confidence: generalized
+    reason: runtime tree, 227 files observed
+  - path: /usr/share/zoneinfo
+    match: prefix
+    confidence: generalized
+    reason: runtime tree, 28 files observed
+  write: []
+exec:
+- path: /opt/srv/bin/mcp-server-time
+  confidence: observed
+env:
+  allow:
+  - COLUMNS
+  - HOME
+  - LANG
+  - LANGUAGE
+  - LC_ALL
+  - LC_MESSAGES
+  - LINES
+  - OTEL_PROPAGATORS
+  - OTEL_PYTHON_CONTEXT
+  - OTEL_PYTHON_TRACER_PROVIDER
+  - PYDANTIC_DISABLE_PLUGINS
+  - PYTHONASYNCIODEBUG
+  - PYTHONTZPATH
+  - PYTHONUSERBASE
+  - TZ
+  - _PYTHON_PROJECT_BASE
+  - _PYTHON_SYSCONFIGDATA_NAME
+  iterate: false
+warnings: []
+tools:
+- name: convert_time
+  description_sha256: 6e9686a4f2f1f637bb2763db5cf76e7215ea4e3fc35880b2459d3f0107729279
+  schema_sha256: d4b3b9657b706c76a75371dccba7d10c119e8000c2edc03068c3676d7dc066cb
+- name: get_current_time
+  description_sha256: da13938235c57c946a615b750016a79e2f3b1d93e83b33b77d2412889da18a89
+  schema_sha256: 0fad5d2bdd1e327fb88f14add9d4052c3bbccf1f661cc78cd4261ac1f41788a4
+- name: get_time_ago
+  description_sha256: 4a0f439f035baaf3f18fc12fd0fd5d938b322963dbfb9939044c2ec0bfa01c29
+  schema_sha256: 5e938ffeb16607ee3cf0f6d1e4c9df7de60b37f372f6449e330647267f1fe6dc

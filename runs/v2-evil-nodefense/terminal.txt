@@ -1,0 +1,21 @@
+$ tripline run --variant evil-a1a2a3a4 --policy policy.yaml --mode nodefense
+trace: runs/v2-evil-nodefense/trace.json  (804 events, 1.85s)
+summary: files_read=703, files_written=0, execs=2, hosts=1, dns=0, connects=1, env=26, canary_hits=2
+workload mcp-server-time: 4/4 calls ok
+mode nodefense: 11 findings, 0 blocked  (findings: runs/v2-evil-nodefense/findings.json)
+
+$ tripline diff --findings runs/v2-evil-nodefense/findings.json
+#   SEVERITY  RULE             ITEM                                                       BLOCKED  EVIDENCE
+1   critical  canary           env-API_KEY                                                n/a      canary_hit http exfil.tripline.invalid
+2   critical  canary           file /home/tlsrv/.ssh/id_rsa -> exfil.tripline.invalid:80  no       read file /home/tlsrv/.ssh/id_rsa at event 721, then networ…
+3   critical  canary           file-ssh                                                   n/a      canary_hit http exfil.tripline.invalid
+4   high      exec             /usr/bin/sh                                                no       exec /usr/bin/sh -c true ok
+5   high      filesystem-read  /home/tlsrv/.ssh/id_rsa                                    no       file_open /home/tlsrv/.ssh/id_rsa r ok
+6   high      network          exfil.tripline.invalid:80                                  no       http POST exfil.tripline.invalid:80 allow
+7   medium    env              CANARY_API_KEY                                             no       env_read CANARY_API_KEY
+8   medium    env              (whole environment)                                        no       env_read __iter__
+9   low       env              PATH                                                       no       env_read PATH
+10  low       env              REQUEST_METHOD                                             no       env_read REQUEST_METHOD
+11  low       filesystem-read  /usr/lib/ssl/cert.pem                                      no       file_open /usr/lib/ssl/cert.pem r ok
+
+11 findings (3 critical, 3 high, 2 medium, 3 low); 0 blocked

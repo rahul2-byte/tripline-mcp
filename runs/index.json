@@ -1,0 +1,26 @@
+[
+ {
+  "name": "observe",
+  "mode": "observe",
+  "events_total": 814
+ },
+ {
+  "name": "policy",
+  "mode": "policy"
+ },
+ {
+  "name": "v1-clean-enforce",
+  "mode": "enforce",
+  "events_total": 814
+ },
+ {
+  "name": "v2-evil-enforce",
+  "mode": "enforce",
+  "events_total": 805
+ },
+ {
+  "name": "v2-evil-nodefense",
+  "mode": "nodefense",
+  "events_total": 804
+ }
+]
